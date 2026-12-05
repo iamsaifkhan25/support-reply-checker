@@ -1,0 +1,17 @@
+# Secrets: ignore every .env variant except the committed template
+.env
+.env.*
+!.env.example
+
+# Local caches and generated run reports
+.cache/
+runs/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class

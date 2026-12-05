@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Reply Checker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Support Reply Checker</h1>
+      <p class="sub">Check saved customer replies against the latest Help Centre article.</p>
+    </div>
+    <span class="pill">Milestone 2A · Local + AI check</span>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="article-heading">
+      <div class="panel-head">
+        <h2 id="article-heading">Article: <span id="article-title">…</span></h2>
+        <button type="button" class="link" id="reset-btn">Reset sample</button>
+      </div>
+      <div class="versions">
+        <div class="version">
+          <label class="version-label" for="prev-version">Previous version</label>
+          <input id="prev-version" class="version-input" aria-label="Previous version name">
+          <textarea id="prev-text" rows="9" aria-label="Previous article text" spellcheck="false"></textarea>
+        </div>
+        <div class="version">
+          <label class="version-label" for="cur-version">Current version</label>
+          <input id="cur-version" class="version-input" aria-label="Current version name">
+          <textarea id="cur-text" rows="9" aria-label="Current article text" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="replies-heading">
+      <div class="panel-head">
+        <h2 id="replies-heading">Saved replies</h2>
+        <button type="button" class="link" id="add-reply-btn">+ Add reply</button>
+      </div>
+      <ol id="replies" class="replies"></ol>
+      <div class="actions">
+        <label class="checker-pick" for="checker">Checker
+          <select id="checker"><option value="local">Local check</option></select>
+        </label>
+        <button type="button" id="check-btn" class="primary">Check replies</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <p id="checker-note" class="checker-note" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading" id="results-panel" hidden>
+      <div class="panel-head">
+        <h2 id="results-heading">Results</h2>
+        <span id="summary" class="summary"></span>
+      </div>
+      <p id="stale" class="stale" hidden>Inputs changed since this check. Click “Check replies” to refresh.</p>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <template id="reply-tpl">
+    <li class="reply">
+      <textarea rows="2" aria-label="Saved reply text"></textarea>
+      <button type="button" class="link remove" aria-label="Remove reply">Remove</button>
+    </li>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

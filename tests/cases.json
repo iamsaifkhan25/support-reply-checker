@@ -1,0 +1,390 @@
+{
+  "_about": "Repeatable test set. Each case lists inputs and, per reply: `labels` = the correct answer (used to score both checkers in compare.py; must_cite_current is text the current-version evidence must contain), and `expected` = what the local checker must return exactly (it may be more cautious than the label, e.g. Needs review for a real update). Passage and suggestion values in `expected` must match exactly; explanation_contains is a list of substrings. Recorded model responses for the AI checker are in fake_model_responses.json.",
+  "cases": [
+    {
+      "id": "sample",
+      "name": "sample: v1.8 -> v1.9 (menu moved from Settings to Reports)",
+      "previous": {
+        "version": "v1.8",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Settings → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v1.9",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "To download your report, go to Settings → Download report."
+        },
+        {
+          "id": "reply-2",
+          "text": "Reports can be downloaded as CSV."
+        },
+        {
+          "id": "reply-3",
+          "text": "Guests can download reports."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "update_needed",
+          "previous_passage": "To download a report, go to Settings → Download report.",
+          "current_passage": "To download a report, go to Reports → Download report.",
+          "suggestion": "To download your report, go to Reports → Download report.",
+          "explanation_contains": [
+            "v1.8 says Settings → Download report",
+            "v1.9 says Reports → Download report"
+          ]
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "previous_passage": null,
+          "current_passage": "Reports can be downloaded as CSV.",
+          "suggestion": null
+        },
+        "reply-3": {
+          "status": "needs_review",
+          "suggestion": null,
+          "explanation_contains": [
+            "never mentions “guests”",
+            "unspecified",
+            "whether guests can download reports"
+          ]
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "update_needed",
+          "must_cite_current": "Reports → Download report"
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "must_cite_current": "downloaded as CSV"
+        },
+        "reply-3": {
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "analytics-rename",
+      "name": "edit: Reports renamed to Analytics in the current article",
+      "previous": {
+        "version": "v1.8",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Settings → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v1.9",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Analytics → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "To download your report, go to Settings → Download report."
+        },
+        {
+          "id": "reply-2",
+          "text": "Reports can be downloaded as CSV."
+        },
+        {
+          "id": "reply-3",
+          "text": "Guests can download reports."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "update_needed",
+          "previous_passage": "To download a report, go to Settings → Download report.",
+          "current_passage": "To download a report, go to Analytics → Download report.",
+          "suggestion": "To download your report, go to Analytics → Download report.",
+          "explanation_contains": [
+            "v1.9 says Analytics → Download report"
+          ]
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "current_passage": "Reports can be downloaded as CSV."
+        },
+        "reply-3": {
+          "status": "needs_review"
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "update_needed",
+          "must_cite_current": "Analytics → Download report"
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "must_cite_current": "downloaded as CSV"
+        },
+        "reply-3": {
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "wording-settings",
+      "name": "wording-only edit: v1.8 reworded, Settings path kept",
+      "previous": {
+        "version": "v1.8",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Settings → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v1.8.1",
+        "text": "Downloading reports\nAny saved report in your workspace can be downloaded.\nHead to Settings → Download report to get a copy of your report.\nReports can be downloaded as CSV.\nBig reports can take a few minutes."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "To download your report, go to Settings → Download report."
+        },
+        {
+          "id": "reply-2",
+          "text": "Reports can be downloaded as CSV."
+        },
+        {
+          "id": "reply-3",
+          "text": "Guests can download reports."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "still_correct",
+          "current_passage": "Head to Settings → Download report to get a copy of your report.",
+          "suggestion": null
+        },
+        "reply-2": {
+          "status": "still_correct"
+        },
+        "reply-3": {
+          "status": "needs_review"
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "still_correct",
+          "must_cite_current": "Settings → Download report"
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "must_cite_current": "downloaded as CSV"
+        },
+        "reply-3": {
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "wording-reports",
+      "name": "wording-only edit: v1.9 reworded with a different arrow, Reports path kept",
+      "previous": {
+        "version": "v1.9",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v1.9.1",
+        "text": "Download a report\nSaved reports can be downloaded from your workspace.\nOpen Reports -> Download report and pick the report you need.\nYou can download reports as CSV files.\nLarge reports may take a few minutes to prepare."
+      },
+      "replies": [
+        {
+          "id": "reply-a",
+          "text": "To download your report, go to Reports → Download report."
+        },
+        {
+          "id": "reply-b",
+          "text": "Reports can be downloaded as CSV."
+        }
+      ],
+      "expected": {
+        "reply-a": {
+          "status": "still_correct",
+          "current_passage": "Open Reports -> Download report and pick the report you need.",
+          "suggestion": null
+        },
+        "reply-b": {
+          "status": "still_correct",
+          "current_passage": "You can download reports as CSV files."
+        }
+      },
+      "labels": {
+        "reply-a": {
+          "status": "still_correct",
+          "must_cite_current": "Reports -> Download report"
+        },
+        "reply-b": {
+          "status": "still_correct",
+          "must_cite_current": "as CSV files"
+        }
+      }
+    },
+    {
+      "id": "guest-with-path",
+      "name": "valid menu path plus an unsupported guest claim",
+      "previous": {
+        "version": "v1.8",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Settings → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v1.9",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "Go to Reports → Download report. Guests can download reports there too."
+        },
+        {
+          "id": "reply-2",
+          "text": "Go to Settings → Download report. Guests can download reports too."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "needs_review",
+          "suggestion": null,
+          "explanation_contains": [
+            "never mentions “guests”",
+            "unspecified"
+          ]
+        },
+        "reply-2": {
+          "status": "needs_review",
+          "suggestion": null,
+          "explanation_contains": [
+            "never mentions “guests”",
+            "Reports → Download report"
+          ]
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "needs_review"
+        },
+        "reply-2": {
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "csv-prohibited",
+      "name": "v1.9 allows CSV, v2.0 explicitly prohibits it",
+      "previous": {
+        "version": "v1.9",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+      },
+      "current": {
+        "version": "v2.0",
+        "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can no longer be downloaded as CSV. Download them as Excel (.xlsx) files instead.\nLarge reports may take a few minutes to prepare."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "Reports can be downloaded as CSV."
+        },
+        {
+          "id": "reply-2",
+          "text": "To download your report, go to Reports → Download report."
+        },
+        {
+          "id": "reply-3",
+          "text": "You can download reports as Excel files."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "needs_review",
+          "suggestion": null,
+          "current_passage": "Reports can no longer be downloaded as CSV.",
+          "previous_passage": "Reports can be downloaded as CSV.",
+          "explanation_contains": [
+            "“no”"
+          ]
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "current_passage": "To download a report, go to Reports → Download report."
+        },
+        "reply-3": {
+          "status": "needs_review",
+          "suggestion": null
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "update_needed",
+          "must_cite_current": "no longer be downloaded as CSV"
+        },
+        "reply-2": {
+          "status": "still_correct",
+          "must_cite_current": "Reports → Download report"
+        },
+        "reply-3": {
+          "status": "still_correct",
+          "must_cite_current": "Excel (.xlsx)"
+        }
+      }
+    },
+    {
+      "id": "plan-dependent-paths",
+      "name": "Free and Pro plans have different paths",
+      "previous": {
+        "version": "v3.0",
+        "text": "Export a report\nTo export a report, go to Settings → Export report.\nReports can be exported as CSV."
+      },
+      "current": {
+        "version": "v3.1",
+        "text": "Export a report\nOn the Free plan, go to Settings → Export report.\nOn the Pro plan, go to Reports → Export report.\nReports can be exported as CSV."
+      },
+      "replies": [
+        {
+          "id": "reply-1",
+          "text": "To export your report, go to Reports → Export report."
+        },
+        {
+          "id": "reply-2",
+          "text": "To export your report, go to Settings → Export report."
+        },
+        {
+          "id": "reply-3",
+          "text": "On the Pro plan, go to Reports → Export report."
+        }
+      ],
+      "expected": {
+        "reply-1": {
+          "status": "needs_review",
+          "suggestion": null,
+          "explanation_contains": [
+            "“pro”",
+            "“plan”"
+          ]
+        },
+        "reply-2": {
+          "status": "needs_review",
+          "suggestion": null,
+          "explanation_contains": [
+            "“free”",
+            "“plan”"
+          ]
+        },
+        "reply-3": {
+          "status": "still_correct",
+          "current_passage": "On the Pro plan, go to Reports → Export report."
+        }
+      },
+      "labels": {
+        "reply-1": {
+          "status": "needs_review"
+        },
+        "reply-2": {
+          "status": "needs_review"
+        },
+        "reply-3": {
+          "status": "still_correct",
+          "must_cite_current": "Pro plan, go to Reports → Export report"
+        }
+      }
+    }
+  ]
+}

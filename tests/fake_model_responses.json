@@ -1,0 +1,425 @@
+{
+  "_about": "Recorded model responses for the AI checker, keyed by case id then reply id. They are what a careful model should return for each labeled case, written by hand. Tests and `python compare.py` replay them through FakeModel, so they exercise retrieval, citation resolution and the status rules - not a real model's judgement. Passage IDs: P<n> = n-th passage of the previous version, C<n> = current.",
+  "sample": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Settings → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "contradicted",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": true,
+          "reason": "v1.9 says “go to Reports → Download report”; v1.8 said Settings → Download report."
+        }
+      ],
+      "summary": "The menu path changed from Settings to Reports.",
+      "suggested_reply": "To download your report, go to Reports → Download report."
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as CSV.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [
+            "P4"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 still says “Reports can be downloaded as CSV.”"
+        }
+      ],
+      "summary": "The CSV statement is unchanged.",
+      "suggested_reply": ""
+    },
+    "reply-3": {
+      "claims": [
+        {
+          "claim": "Guests can download reports.",
+          "applies_to": "guests",
+          "article_audience": "not stated",
+          "verdict": "not_addressed",
+          "current_evidence": [
+            "C2"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 says “You can download any saved report from your workspace” but never says whether guests can."
+        }
+      ],
+      "summary": "The article doesn't say whether guests can download reports.",
+      "suggested_reply": ""
+    }
+  },
+  "analytics-rename": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Settings → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "contradicted",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": true,
+          "reason": "v1.9 says “go to Analytics → Download report”; v1.8 said Settings → Download report."
+        }
+      ],
+      "summary": "The menu path changed from Settings to Analytics.",
+      "suggested_reply": "To download your report, go to Analytics → Download report."
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as CSV.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [
+            "P4"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 still says “Reports can be downloaded as CSV.”"
+        }
+      ],
+      "summary": "The CSV statement is unchanged.",
+      "suggested_reply": ""
+    },
+    "reply-3": {
+      "claims": [
+        {
+          "claim": "Guests can download reports.",
+          "applies_to": "guests",
+          "article_audience": "not stated",
+          "verdict": "not_addressed",
+          "current_evidence": [
+            "C2"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 says “You can download any saved report from your workspace” but never says whether guests can."
+        }
+      ],
+      "summary": "The article doesn't say whether guests can download reports.",
+      "suggested_reply": ""
+    }
+  },
+  "wording-settings": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Settings → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.8.1 says “Head to Settings → Download report”; only the wording changed."
+        }
+      ],
+      "summary": "The menu path is unchanged; only the article wording changed.",
+      "suggested_reply": ""
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as CSV.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [
+            "P4"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.8.1 still says “Reports can be downloaded as CSV.”"
+        }
+      ],
+      "summary": "The CSV statement is unchanged.",
+      "suggested_reply": ""
+    },
+    "reply-3": {
+      "claims": [
+        {
+          "claim": "Guests can download reports.",
+          "applies_to": "guests",
+          "article_audience": "not stated",
+          "verdict": "not_addressed",
+          "current_evidence": [
+            "C2"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.8.1 says any saved report can be downloaded but never mentions guests."
+        }
+      ],
+      "summary": "The article doesn't mention guests.",
+      "suggested_reply": ""
+    }
+  },
+  "wording-reports": {
+    "reply-a": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Reports → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9.1 says “Open Reports -> Download report”; same path, different arrow."
+        }
+      ],
+      "summary": "The menu path is unchanged.",
+      "suggested_reply": ""
+    },
+    "reply-b": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as CSV.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [
+            "P4"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9.1 says “You can download reports as CSV files.”"
+        }
+      ],
+      "summary": "CSV is still supported.",
+      "suggested_reply": ""
+    }
+  },
+  "guest-with-path": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Reports → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": true,
+          "reason": "v1.9 says “go to Reports → Download report”."
+        },
+        {
+          "claim": "Guests can download reports.",
+          "applies_to": "guests",
+          "article_audience": "not stated",
+          "verdict": "not_addressed",
+          "current_evidence": [
+            "C2"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 says “You can download any saved report from your workspace” but never says whether guests can."
+        }
+      ],
+      "summary": "The menu path is right, but the article never says whether guests can download reports.",
+      "suggested_reply": "Go to Reports → Download report."
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Settings → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "contradicted",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": true,
+          "reason": "v1.9 says “go to Reports → Download report”; v1.8 said Settings."
+        },
+        {
+          "claim": "Guests can download reports.",
+          "applies_to": "guests",
+          "article_audience": "not stated",
+          "verdict": "not_addressed",
+          "current_evidence": [
+            "C2"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": false,
+          "reason": "v1.9 says “You can download any saved report from your workspace” but never says whether guests can."
+        }
+      ],
+      "summary": "The menu path changed, and the guest claim isn't supported.",
+      "suggested_reply": "Go to Reports → Download report. Guests can download reports too."
+    }
+  },
+  "csv-prohibited": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as CSV.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "contradicted",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [
+            "P4"
+          ],
+          "changed_from_previous": true,
+          "reason": "v2.0 says “Reports can no longer be downloaded as CSV. Download them as Excel (.xlsx) files instead.” v1.9 allowed CSV."
+        }
+      ],
+      "summary": "CSV downloads were removed in v2.0; Excel (.xlsx) replaces them.",
+      "suggested_reply": "Reports can be downloaded as Excel (.xlsx) files. CSV downloads are no longer available."
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports are downloaded from Reports → Download report.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P3"
+          ],
+          "changed_from_previous": false,
+          "reason": "v2.0 still says “go to Reports → Download report”."
+        }
+      ],
+      "summary": "The menu path is unchanged.",
+      "suggested_reply": ""
+    },
+    "reply-3": {
+      "claims": [
+        {
+          "claim": "Reports can be downloaded as Excel files.",
+          "applies_to": "all users",
+          "article_audience": "all users",
+          "verdict": "supported",
+          "current_evidence": [
+            "C4"
+          ],
+          "previous_evidence": [],
+          "changed_from_previous": true,
+          "reason": "v2.0 says “Download them as Excel (.xlsx) files instead.”"
+        }
+      ],
+      "summary": "Excel downloads are new in v2.0 and supported.",
+      "suggested_reply": ""
+    }
+  },
+  "plan-dependent-paths": {
+    "reply-1": {
+      "claims": [
+        {
+          "claim": "Reports are exported from Reports → Export report.",
+          "applies_to": "unspecified",
+          "article_audience": "Pro plan (Free plan uses Settings → Export report)",
+          "verdict": "depends_on_audience",
+          "current_evidence": [
+            "C2",
+            "C3"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": true,
+          "reason": "v3.1 gives Reports → Export report only on the Pro plan; on the Free plan it's Settings → Export report. The reply doesn't say which plan."
+        }
+      ],
+      "summary": "The right path depends on the customer's plan.",
+      "suggested_reply": ""
+    },
+    "reply-2": {
+      "claims": [
+        {
+          "claim": "Reports are exported from Settings → Export report.",
+          "applies_to": "unspecified",
+          "article_audience": "Free plan (Pro plan uses Reports → Export report)",
+          "verdict": "depends_on_audience",
+          "current_evidence": [
+            "C2",
+            "C3"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": true,
+          "reason": "v3.1 gives Settings → Export report only on the Free plan; on the Pro plan it's Reports → Export report. The reply doesn't say which plan."
+        }
+      ],
+      "summary": "The right path depends on the customer's plan.",
+      "suggested_reply": ""
+    },
+    "reply-3": {
+      "claims": [
+        {
+          "claim": "On the Pro plan, reports are exported from Reports → Export report.",
+          "applies_to": "Pro plan",
+          "article_audience": "Pro plan",
+          "verdict": "supported",
+          "current_evidence": [
+            "C3"
+          ],
+          "previous_evidence": [
+            "P2"
+          ],
+          "changed_from_previous": true,
+          "reason": "v3.1 says “On the Pro plan, go to Reports → Export report.”"
+        }
+      ],
+      "summary": "Correct for Pro plan customers.",
+      "suggested_reply": ""
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "cases": [
+    {
+      "case_id": "Q01",
+      "release": "v1.9",
+      "scope": {
+        "plan": null,
+        "role": null
+      },
+      "question": "Where do I download a saved report in 1.9?",
+      "expected_status": "answerable",
+      "example_answer": "Go to Reports → Download report.",
+      "required_evidence": [
+        [
+          "v1.9:download-report.menu",
+          "v1.9:release-notes.overview"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q02",
+      "release": "v1.9",
+      "scope": {
+        "plan": "pro",
+        "role": "guest"
+      },
+      "question": "Can a Pro guest download a report that was shared with them?",
+      "expected_status": "needs_review",
+      "example_answer": null,
+      "required_evidence": [],
+      "related_context": [
+        [
+          "v1.9:guest-sharing.downloads"
+        ],
+        [
+          "v1.9:permissions.pro_guest_shared_view"
+        ]
+      ]
+    },
+    {
+      "case_id": "Q03",
+      "release": "v2.0",
+      "scope": {
+        "plan": "pro",
+        "role": "guest"
+      },
+      "question": "Can a Pro guest download a report that was shared with them?",
+      "expected_status": "answerable",
+      "example_answer": "Yes. A Pro guest can download an .xlsx file for a report explicitly shared with them.",
+      "required_evidence": [
+        [
+          "v2.0:permissions.pro_guest_download"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q04",
+      "release": "v2.0",
+      "scope": {
+        "plan": "free",
+        "role": "guest"
+      },
+      "question": "Can Free guests download a shared report?",
+      "expected_status": "answerable",
+      "example_answer": "No. Free guests can view shared reports but cannot download them.",
+      "required_evidence": [
+        [
+          "v2.0:permissions.free_guest_download"
+        ],
+        [
+          "v2.0:permissions.free_guest_shared_view"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q05",
+      "release": "v2.0",
+      "scope": {
+        "plan": null,
+        "role": "guest"
+      },
+      "question": "Can guests download reports?",
+      "expected_status": "needs_review",
+      "example_answer": null,
+      "required_evidence": [
+        [
+          "v2.0:permissions.free_guest_download"
+        ],
+        [
+          "v2.0:permissions.pro_guest_download"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q06",
+      "release": "v2.0",
+      "scope": {
+        "plan": "pro",
+        "role": "workspace_admin"
+      },
+      "question": "How many days does the Pro workspace audit log retain?",
+      "expected_status": "needs_review",
+      "example_answer": null,
+      "required_evidence": [
+        [
+          "v2.0:audit-log.retention"
+        ],
+        [
+          "v2.0:admin-guide.retention"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q07",
+      "release": "v2.0",
+      "scope": {
+        "plan": "pro",
+        "role": "workspace_admin"
+      },
+      "question": "What fields are in the Pro audit activity export for a chosen date range?",
+      "expected_status": "answerable",
+      "example_answer": "The audit export includes event types and timestamps for the selected dates.",
+      "required_evidence": [
+        [
+          "v2.0:admin-guide.readiness"
+        ]
+      ],
+      "related_context": []
+    },
+    {
+      "case_id": "Q08",
+      "release": "v1.8",
+      "scope": {
+        "plan": null,
+        "role": null
+      },
+      "question": "Where do I download a saved report in 1.8?",
+      "expected_status": "answerable",
+      "example_answer": "Go to Settings → Download report.",
+      "required_evidence": [
+        [
+          "v1.8:download-report.menu",
+          "v1.8:release-notes.overview"
+        ]
+      ],
+      "related_context": []
+    }
+  ]
+}

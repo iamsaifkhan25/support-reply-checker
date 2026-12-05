@@ -1,0 +1,2 @@
+# Keep PDF bytes exact; never apply line-ending conversion
+*.pdf binary

@@ -1,0 +1,16 @@
+{
+  "article_title": "Download a report",
+  "previous": {
+    "version": "v1.8",
+    "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Settings → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+  },
+  "current": {
+    "version": "v1.9",
+    "text": "Download a report\nYou can download any saved report from your workspace.\nTo download a report, go to Reports → Download report.\nReports can be downloaded as CSV.\nLarge reports may take a few minutes to prepare."
+  },
+  "replies": [
+    {"id": "reply-1", "text": "To download your report, go to Settings → Download report."},
+    {"id": "reply-2", "text": "Reports can be downloaded as CSV."},
+    {"id": "reply-3", "text": "Guests can download reports."}
+  ]
+}

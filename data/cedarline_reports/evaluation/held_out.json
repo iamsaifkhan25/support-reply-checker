@@ -1,0 +1,699 @@
+{
+  "split": "held_out",
+  "cases": [
+    {
+      "case_id": "check-r36",
+      "reply_id": "R36",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Pro workspaces have 90 days of audit retention.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:audit-log.retention"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "number_unchanged"
+      ]
+    },
+    {
+      "case_id": "check-r37",
+      "reply_id": "R37",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Pro workspaces have 90 days of audit retention.",
+          "expected_verdict": "conflicting",
+          "required_current_evidence": [
+            [
+              "v2.0:audit-log.retention"
+            ],
+            [
+              "v2.0:admin-guide.retention"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:audit-log.retention"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "source_conflict",
+        "pdf_evidence"
+      ]
+    },
+    {
+      "case_id": "check-r38",
+      "reply_id": "R38",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "A Pro workspace admin can export the activity list for the chosen dates.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:admin-guide.readiness"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "pdf_evidence",
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r39",
+      "reply_id": "R39",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The workspace link is copied from Share → Copy link.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:sharing-links.menu"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:sharing-links.menu"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "For the workspace link, use Access → Copy workspace link.",
+      "tags": [
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r40",
+      "reply_id": "R40",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Workspace links require a signed-in member or admin with access to the report.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:sharing-links.login"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r41",
+      "reply_id": "R41",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Workspace links support password protection.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:sharing-links.login"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_capability"
+      ]
+    },
+    {
+      "case_id": "check-r42",
+      "reply_id": "R42",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "APAC hosting is unavailable.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:available-regions.supported"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:available-regions.supported"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "APAC hosting is available. APAC workspaces are hosted in Singapore.",
+      "tags": [
+        "availability_changed",
+        "negation"
+      ]
+    },
+    {
+      "case_id": "check-r43",
+      "reply_id": "R43",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "APAC workspaces are hosted in Singapore.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:available-regions.supported"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "exact_region"
+      ]
+    },
+    {
+      "case_id": "check-r44",
+      "reply_id": "R44",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "An admin requests a region move through support.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:available-regions.move"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r45",
+      "reply_id": "R45",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The exported report displays all timestamps in UTC.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:report-timezone.export"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:report-timezone.export"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Timestamps in downloaded reports use the workspace time zone.",
+      "tags": [
+        "setting_changed"
+      ]
+    },
+    {
+      "case_id": "check-r46",
+      "reply_id": "R46",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Schedules use the workspace time zone.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:report-timezone.trigger"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "related_but_distinct"
+      ]
+    },
+    {
+      "case_id": "check-r47",
+      "reply_id": "R47",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The scheduler executes once at a repeated local time during daylight saving rollback.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:report-timezone.trigger"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_edge_case"
+      ]
+    },
+    {
+      "case_id": "check-r48",
+      "reply_id": "R48",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "On Pro, scheduled email is restricted to members and admins.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:scheduled-email.recipients"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:scheduled-email.recipients"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "On Pro, members and admins can receive scheduled reports. An invited guest can also receive a report explicitly shared with them.",
+      "tags": [
+        "new_permission",
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r49",
+      "reply_id": "R49",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Scheduled report email contains a link without attaching the report.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:scheduled-email.link"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "negation",
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r50",
+      "reply_id": "R50",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "A guest can receive scheduled mail on an unspecified plan for an unspecified report.",
+          "expected_verdict": "depends_on_audience",
+          "required_current_evidence": [
+            [
+              "v2.0:scheduled-email.recipients"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "plan_ambiguous",
+        "missing_condition"
+      ]
+    },
+    {
+      "case_id": "check-r51",
+      "reply_id": "R51",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The download history window is 7 days.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:download-history.window"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:download-history.window"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Your export history covers the last 14 days.",
+      "tags": [
+        "number_changed",
+        "number_paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r52",
+      "reply_id": "R52",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The download history window is 14 days.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:download-history.window"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:download-history.window"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Look in download history for exports from the last 30 days.",
+      "tags": [
+        "number_changed"
+      ]
+    },
+    {
+      "case_id": "check-r53",
+      "reply_id": "R53",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Personal download history contains only the caller's own exports.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:download-history.access"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r54",
+      "reply_id": "R54",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The export delete action is Downloads → Delete file.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:deleting-exports.menu"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:deleting-exports.menu"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Remove the export through Reports → Delete export.",
+      "tags": [
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r55",
+      "reply_id": "R55",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The export's link is revoked on deletion.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:deleting-exports.impact"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        },
+        {
+          "claim": "The saved report remains in the workspace.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:deleting-exports.impact"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "mixed_claims",
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r56",
+      "reply_id": "R56",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Support can recover the export from backups within 60 days.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:deleting-exports.impact"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_limit",
+        "scope_distinction"
+      ]
+    },
+    {
+      "case_id": "check-r57",
+      "reply_id": "R57",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "Free workspaces can save a maximum of 3 views.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:saved-views.free-limit"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:saved-views.free-limit"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Free workspaces can keep up to five saved views.",
+      "tags": [
+        "plan_scoped",
+        "number_changed"
+      ]
+    },
+    {
+      "case_id": "check-r58",
+      "reply_id": "R58",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The Pro saved-view limit is 20.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:saved-views.pro-limit"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:saved-views.pro-limit"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "On Pro, a workspace can keep a maximum of 50 saved views.",
+      "tags": [
+        "plan_scoped",
+        "number_changed"
+      ]
+    },
+    {
+      "case_id": "check-r59",
+      "reply_id": "R59",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The workspace limit is five with no plan specified.",
+          "expected_verdict": "depends_on_audience",
+          "required_current_evidence": [
+            [
+              "v2.0:saved-views.free-limit"
+            ],
+            [
+              "v2.0:saved-views.pro-limit"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "plan_ambiguous",
+        "number"
+      ]
+    },
+    {
+      "case_id": "check-r60",
+      "reply_id": "R60",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Members with report access can view its shared saved views.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:saved-views.visibility"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "conditions"
+      ]
+    }
+  ]
+}

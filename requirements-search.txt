@@ -1,0 +1,6 @@
+# Only needed for Milestone 2B corpus search. The app, the local check and the tests need nothing beyond Python.
+# pypdf reads the PDF admin guide; sentence-transformers (with torch, CPU) runs all-MiniLM-L6-v2 for
+# semantic and hybrid search. Verified with Python 3.15.2, pypdf 7.2.0, sentence-transformers 6.3.0,
+# torch 2.15.0 (CPU), transformers 5.25.0.
+pypdf>=7.2,<8
+sentence-transformers>=6.3,<7

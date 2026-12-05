@@ -1,0 +1,1016 @@
+{
+  "split": "development",
+  "cases": [
+    {
+      "case_id": "check-r01",
+      "reply_id": "R01",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The download action is under Settings.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:download-report.menu",
+              "v1.9:release-notes.overview"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:download-report.menu",
+              "v1.8:release-notes.overview"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "To download your report, go to Reports → Download report.",
+      "tags": [
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r02",
+      "reply_id": "R02",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The selected filters apply to the exported rows.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:download-report.contents"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r03",
+      "reply_id": "R03",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The download action is under Settings.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:download-report.menu"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:download-report.menu"
+            ]
+          ],
+          "related_current_context": []
+        },
+        {
+          "claim": "The download offers CSV.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:export-formats.standard",
+              "v1.9:release-notes.overview"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Go to Reports → Download report. The downloaded file is CSV.",
+      "tags": [
+        "mixed_claims",
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r04",
+      "reply_id": "R04",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The standard browser download offers CSV.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:export-formats.standard",
+              "v2.0:release-notes.overview"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:export-formats.standard",
+              "v1.9:release-notes.overview"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Use the download button to download the report as an Excel (.xlsx) file.",
+      "tags": [
+        "format_removed",
+        "negation"
+      ]
+    },
+    {
+      "case_id": "check-r05",
+      "reply_id": "R05",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The standard download offers Excel.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:export-formats.standard",
+              "v2.0:release-notes.overview"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "new_version"
+      ]
+    },
+    {
+      "case_id": "check-r06",
+      "reply_id": "R06",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "JSON is available from the Reports API only.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:export-formats.api"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "exact_format"
+      ]
+    },
+    {
+      "case_id": "check-r07",
+      "reply_id": "R07",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The download action is under Reports.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:download-report.menu"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        },
+        {
+          "claim": "Guests are allowed to download reports.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v1.9:guest-sharing.downloads"
+            ],
+            [
+              "v1.9:guest-sharing.viewing"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "mixed_claims",
+        "missing_permission",
+        "omitted_claim_guard"
+      ]
+    },
+    {
+      "case_id": "check-r08",
+      "reply_id": "R08",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Guests can view explicitly shared reports.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:guest-sharing.viewing"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r09",
+      "reply_id": "R09",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Pro guests may download explicitly shared reports as Excel.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:permissions.pro_guest_download"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "csv_evidence",
+        "new_permission"
+      ]
+    },
+    {
+      "case_id": "check-r10",
+      "reply_id": "R10",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "On Pro, the admin scheduling path is Settings → Scheduled exports.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:schedule-reports.menu",
+              "v1.9:release-notes.schedule"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:schedule-reports.menu"
+            ]
+          ],
+          "related_current_context": []
+        },
+        {
+          "claim": "Pro workspace admins can create schedules.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:schedule-reports.access"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "On Pro, workspace admins use Reports → Schedules to set up a schedule.",
+      "tags": [
+        "menu_moved",
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r11",
+      "reply_id": "R11",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The Pro workspace admin starts a recurring export from Reports → Schedules.",
+          "expected_verdict": "conflicting",
+          "required_current_evidence": [
+            [
+              "v2.0:schedule-reports.menu"
+            ],
+            [
+              "v2.0:release-notes.schedule"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:schedule-reports.menu"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "source_conflict"
+      ]
+    },
+    {
+      "case_id": "check-r12",
+      "reply_id": "R12",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Scheduling requires Pro and Workspace admin.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:schedule-reports.access"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r13",
+      "reply_id": "R13",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "Each individual download has a 10,000-row cap.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:file-limits.row-cap"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:file-limits.row-cap"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "A single report download can contain up to 50,000 rows.",
+      "tags": [
+        "number_changed"
+      ]
+    },
+    {
+      "case_id": "check-r14",
+      "reply_id": "R14",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Generated report files are capped at 25 MB.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:file-limits.file-cap"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "exact_number"
+      ]
+    },
+    {
+      "case_id": "check-r15",
+      "reply_id": "R15",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Every export completes within 30 seconds.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:file-limits.row-cap"
+            ],
+            [
+              "v2.0:api-download.poll"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_limit"
+      ]
+    },
+    {
+      "case_id": "check-r16",
+      "reply_id": "R16",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The default date range is Last 7 days.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:date-filters.default"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:date-filters.default"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "New reports default to Last 30 days. Last 7 days is still available.",
+      "tags": [
+        "default_changed"
+      ]
+    },
+    {
+      "case_id": "check-r17",
+      "reply_id": "R17",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The workspace time zone sets relative day boundaries.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:date-filters.boundaries"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "case_id": "check-r18",
+      "reply_id": "R18",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "There is a Previous fiscal quarter shortcut.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:date-filters.default"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_capability"
+      ]
+    },
+    {
+      "case_id": "check-r19",
+      "reply_id": "R19",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "POST /v1/export-jobs creates an export job.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:api-download.create"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:api-download.create"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "To create a report export job, send POST /v2/export-jobs.",
+      "tags": [
+        "endpoint_changed",
+        "retired_term_present"
+      ]
+    },
+    {
+      "case_id": "check-r20",
+      "reply_id": "R20",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "GET /jobs/{job_id} reports completion.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:api-download.poll"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "endpoint_unchanged"
+      ]
+    },
+    {
+      "case_id": "check-r21",
+      "reply_id": "R21",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The job status payload exposes percent_complete.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:api-download.poll"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_field"
+      ]
+    },
+    {
+      "case_id": "check-r22",
+      "reply_id": "R22",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The export throttle error code is RATE_LIMIT.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:api-errors.rate"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:api-errors.rate"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "If an export is throttled, the response contains EXPORT_RATE_LIMIT (HTTP 429).",
+      "tags": [
+        "exact_error_code"
+      ]
+    },
+    {
+      "case_id": "check-r23",
+      "reply_id": "R23",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "HTTP 410 EXPORT_LINK_EXPIRED requires creating a fresh link.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:api-errors.link"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "exact_error_code"
+      ]
+    },
+    {
+      "case_id": "check-r24",
+      "reply_id": "R24",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The service recommends a 15-second retry interval for throttled exports.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:api-errors.rate"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_limit"
+      ]
+    },
+    {
+      "case_id": "check-r25",
+      "reply_id": "R25",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "Download links expire after 24 hours.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:expiring-links.expiry"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:expiring-links.expiry"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "The file's download link is valid for 12 hours after creation.",
+      "tags": [
+        "number_changed"
+      ]
+    },
+    {
+      "case_id": "check-r26",
+      "reply_id": "R26",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "The export initiator may generate a fresh URL.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:expiring-links.renew"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "conditions"
+      ]
+    },
+    {
+      "case_id": "check-r27",
+      "reply_id": "R27",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Download links support password protection.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:expiring-links.renew"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_capability"
+      ]
+    },
+    {
+      "case_id": "check-r28",
+      "reply_id": "R28",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "There is one bulk export path for the customer whose plan is unspecified.",
+          "expected_verdict": "depends_on_audience",
+          "required_current_evidence": [
+            [
+              "v1.9:plan-export-paths.free"
+            ],
+            [
+              "v1.9:plan-export-paths.pro"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:plan-export-paths.free"
+            ],
+            [
+              "v1.8:plan-export-paths.pro"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "plan_ambiguous",
+        "multi_source_requirement"
+      ]
+    },
+    {
+      "case_id": "check-r29",
+      "reply_id": "R29",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Pro customers can start bulk exports from Reports → Export report.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:plan-export-paths.pro"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "plan_scoped"
+      ]
+    },
+    {
+      "case_id": "check-r30",
+      "reply_id": "R30",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The Free plan's bulk action is under Settings.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:plan-export-paths.free"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:plan-export-paths.free"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "On Free, go to Downloads → Export report to export the selected reports.",
+      "tags": [
+        "plan_scoped",
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r31",
+      "reply_id": "R31",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Managing billing requires Workspace admin.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:workspace-roles.billing"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "confirmed_role"
+      ]
+    },
+    {
+      "case_id": "check-r32",
+      "reply_id": "R32",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "Workspace members can save filters.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v2.0:workspace-roles.views"
+            ]
+          ],
+          "required_previous_evidence": [],
+          "related_current_context": []
+        },
+        {
+          "claim": "Workspace members can create saved views.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v2.0:workspace-roles.views"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.9:workspace-roles.views"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Workspace members can save filters. Creating a saved view requires a workspace admin.",
+      "tags": [
+        "mixed_claims",
+        "role_changed"
+      ]
+    },
+    {
+      "case_id": "check-r33",
+      "reply_id": "R33",
+      "previous_release": "v1.9",
+      "current_release": "v2.0",
+      "expected_status": "needs_review",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Guests may issue guest invitations.",
+          "expected_verdict": "not_addressed",
+          "required_current_evidence": [],
+          "required_previous_evidence": [],
+          "related_current_context": [
+            [
+              "v2.0:guest-sharing.viewing"
+            ]
+          ]
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "missing_permission"
+      ]
+    },
+    {
+      "case_id": "check-r34",
+      "reply_id": "R34",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "update_needed",
+      "confirmed_stale": true,
+      "expected_claims": [
+        {
+          "claim": "The filter preset action is under Settings.",
+          "expected_verdict": "contradicted",
+          "required_current_evidence": [
+            [
+              "v1.9:filter-presets.menu"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:filter-presets.menu"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": "Open Report toolbar → Save preset to create a report filter preset.",
+      "tags": [
+        "menu_moved"
+      ]
+    },
+    {
+      "case_id": "check-r35",
+      "reply_id": "R35",
+      "previous_release": "v1.8",
+      "current_release": "v1.9",
+      "expected_status": "still_correct",
+      "confirmed_stale": false,
+      "expected_claims": [
+        {
+          "claim": "Only the creator can see a saved filter preset.",
+          "expected_verdict": "supported",
+          "required_current_evidence": [
+            [
+              "v1.9:filter-presets.privacy"
+            ]
+          ],
+          "required_previous_evidence": [
+            [
+              "v1.8:filter-presets.privacy"
+            ]
+          ],
+          "related_current_context": []
+        }
+      ],
+      "example_corrected_reply": null,
+      "tags": [
+        "wording_only"
+      ]
+    }
+  ]
+}

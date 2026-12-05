@@ -1,0 +1,2987 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "product": "Cedarline Reports",
+  "releases": [
+    {
+      "id": "v1.8",
+      "effective_date": "2026-07-06"
+    },
+    {
+      "id": "v1.9",
+      "effective_date": "2026-09-14"
+    },
+    {
+      "id": "v2.0",
+      "effective_date": "2026-11-09"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "download-report",
+      "revision_id": "v1.8:download-report",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Download an individual report",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/download-report.md",
+      "passages": [
+        {
+          "id": "v1.8:download-report.menu",
+          "logical_key": "download-report.menu",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Find the download button"
+          }
+        },
+        {
+          "id": "v1.8:download-report.contents",
+          "logical_key": "download-report.contents",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What is included"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "export-formats",
+      "revision_id": "v1.8:export-formats",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "File formats for report downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/export-formats.md",
+      "passages": [
+        {
+          "id": "v1.8:export-formats.standard",
+          "logical_key": "export-formats.standard",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Standard download format"
+          }
+        },
+        {
+          "id": "v1.8:export-formats.api",
+          "logical_key": "export-formats.api",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "JSON files"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "guest-sharing",
+      "revision_id": "v1.8:guest-sharing",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Guest access to shared reports",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/guest-sharing.md",
+      "passages": [
+        {
+          "id": "v1.8:guest-sharing.viewing",
+          "logical_key": "guest-sharing.viewing",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "heading": "View a report shared with you"
+          }
+        },
+        {
+          "id": "v1.8:guest-sharing.downloads",
+          "logical_key": "guest-sharing.downloads",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Download permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "schedule-reports",
+      "revision_id": "v1.8:schedule-reports",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Create a recurring report export",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/schedule-reports.md",
+      "passages": [
+        {
+          "id": "v1.8:schedule-reports.menu",
+          "logical_key": "schedule-reports.menu",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Open the scheduling page"
+          }
+        },
+        {
+          "id": "v1.8:schedule-reports.access",
+          "logical_key": "schedule-reports.access",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Availability"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "file-limits",
+      "revision_id": "v1.8:file-limits",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Report export limits",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/file-limits.md",
+      "passages": [
+        {
+          "id": "v1.8:file-limits.row-cap",
+          "logical_key": "file-limits.row-cap",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum rows per file"
+          }
+        },
+        {
+          "id": "v1.8:file-limits.file-cap",
+          "logical_key": "file-limits.file-cap",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum file size"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "date-filters",
+      "revision_id": "v1.8:date-filters",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Choose a report date range",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/date-filters.md",
+      "passages": [
+        {
+          "id": "v1.8:date-filters.default",
+          "logical_key": "date-filters.default",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Relative date filters"
+          }
+        },
+        {
+          "id": "v1.8:date-filters.boundaries",
+          "logical_key": "date-filters.boundaries",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How day boundaries are handled"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-download",
+      "revision_id": "v1.8:api-download",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Create a report export using the API",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/api-download.md",
+      "passages": [
+        {
+          "id": "v1.8:api-download.create",
+          "logical_key": "api-download.create",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create an export job"
+          }
+        },
+        {
+          "id": "v1.8:api-download.poll",
+          "logical_key": "api-download.poll",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Check whether the job has finished"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-errors",
+      "revision_id": "v1.8:api-errors",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Troubleshoot report API errors",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/api-errors.md",
+      "passages": [
+        {
+          "id": "v1.8:api-errors.rate",
+          "logical_key": "api-errors.rate",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request throttled"
+          }
+        },
+        {
+          "id": "v1.8:api-errors.link",
+          "logical_key": "api-errors.link",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Expired download link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "expiring-links",
+      "revision_id": "v1.8:expiring-links",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Download link expiry",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/expiring-links.md",
+      "passages": [
+        {
+          "id": "v1.8:expiring-links.expiry",
+          "logical_key": "expiring-links.expiry",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How long a link works"
+          }
+        },
+        {
+          "id": "v1.8:expiring-links.renew",
+          "logical_key": "expiring-links.renew",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Get a fresh link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "plan-export-paths",
+      "revision_id": "v1.8:plan-export-paths",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Export several reports at once",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/plan-export-paths.md",
+      "passages": [
+        {
+          "id": "v1.8:plan-export-paths.free",
+          "logical_key": "plan-export-paths.free",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan"
+          }
+        },
+        {
+          "id": "v1.8:plan-export-paths.pro",
+          "logical_key": "plan-export-paths.pro",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan"
+          }
+        },
+        {
+          "id": "v1.8:plan-export-paths.bulk",
+          "logical_key": "plan-export-paths.bulk",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Which action to use"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "workspace-roles",
+      "revision_id": "v1.8:workspace-roles",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "What workspace roles can do",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/workspace-roles.md",
+      "passages": [
+        {
+          "id": "v1.8:workspace-roles.billing",
+          "logical_key": "workspace-roles.billing",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Billing controls"
+          }
+        },
+        {
+          "id": "v1.8:workspace-roles.views",
+          "logical_key": "workspace-roles.views",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Saving filters and creating views"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "filter-presets",
+      "revision_id": "v1.8:filter-presets",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Save report filter presets",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/filter-presets.md",
+      "passages": [
+        {
+          "id": "v1.8:filter-presets.menu",
+          "logical_key": "filter-presets.menu",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create a preset"
+          }
+        },
+        {
+          "id": "v1.8:filter-presets.privacy",
+          "logical_key": "filter-presets.privacy",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Preset visibility"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "audit-log",
+      "revision_id": "v1.8:audit-log",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Workspace audit log",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/audit-log.md",
+      "passages": [
+        {
+          "id": "v1.8:audit-log.retention",
+          "logical_key": "audit-log.retention",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Retention for Pro workspaces"
+          }
+        },
+        {
+          "id": "v1.8:audit-log.access",
+          "logical_key": "audit-log.access",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Access requirements"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "sharing-links",
+      "revision_id": "v1.8:sharing-links",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Copy a workspace report link",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/sharing-links.md",
+      "passages": [
+        {
+          "id": "v1.8:sharing-links.menu",
+          "logical_key": "sharing-links.menu",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Copy the link"
+          }
+        },
+        {
+          "id": "v1.8:sharing-links.login",
+          "logical_key": "sharing-links.login",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can open a workspace link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "available-regions",
+      "revision_id": "v1.8:available-regions",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Available workspace regions",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/available-regions.md",
+      "passages": [
+        {
+          "id": "v1.8:available-regions.supported",
+          "logical_key": "available-regions.supported",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Supported hosting regions"
+          }
+        },
+        {
+          "id": "v1.8:available-regions.move",
+          "logical_key": "available-regions.move",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request a region move"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "report-timezone",
+      "revision_id": "v1.8:report-timezone",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Time zones in reports and schedules",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/report-timezone.md",
+      "passages": [
+        {
+          "id": "v1.8:report-timezone.export",
+          "logical_key": "report-timezone.export",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Timestamps inside downloaded files"
+          }
+        },
+        {
+          "id": "v1.8:report-timezone.trigger",
+          "logical_key": "report-timezone.trigger",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "When a schedule runs"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "scheduled-email",
+      "revision_id": "v1.8:scheduled-email",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Email delivery for scheduled reports",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/scheduled-email.md",
+      "passages": [
+        {
+          "id": "v1.8:scheduled-email.recipients",
+          "logical_key": "scheduled-email.recipients",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can receive the email"
+          }
+        },
+        {
+          "id": "v1.8:scheduled-email.link",
+          "logical_key": "scheduled-email.link",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What the email contains"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "download-history",
+      "revision_id": "v1.8:download-history",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Find your previous downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/download-history.md",
+      "passages": [
+        {
+          "id": "v1.8:download-history.window",
+          "logical_key": "download-history.window",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "History window"
+          }
+        },
+        {
+          "id": "v1.8:download-history.access",
+          "logical_key": "download-history.access",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Personal history"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "deleting-exports",
+      "revision_id": "v1.8:deleting-exports",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Remove an exported file",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/deleting-exports.md",
+      "passages": [
+        {
+          "id": "v1.8:deleting-exports.menu",
+          "logical_key": "deleting-exports.menu",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Delete the file"
+          }
+        },
+        {
+          "id": "v1.8:deleting-exports.impact",
+          "logical_key": "deleting-exports.impact",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What deletion affects"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "saved-views",
+      "revision_id": "v1.8:saved-views",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Saved report views",
+      "kind": "markdown",
+      "path": "sources/articles/v1.8/saved-views.md",
+      "passages": [
+        {
+          "id": "v1.8:saved-views.free-limit",
+          "logical_key": "saved-views.free-limit",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan limit"
+          }
+        },
+        {
+          "id": "v1.8:saved-views.pro-limit",
+          "logical_key": "saved-views.pro-limit",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan limit"
+          }
+        },
+        {
+          "id": "v1.8:saved-views.visibility",
+          "logical_key": "saved-views.visibility",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "heading": "View a shared saved view"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "download-report",
+      "revision_id": "v1.9:download-report",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Download an individual report",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/download-report.md",
+      "passages": [
+        {
+          "id": "v1.9:download-report.menu",
+          "logical_key": "download-report.menu",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Find the download button"
+          }
+        },
+        {
+          "id": "v1.9:download-report.contents",
+          "logical_key": "download-report.contents",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What is included"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "export-formats",
+      "revision_id": "v1.9:export-formats",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "File formats for report downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/export-formats.md",
+      "passages": [
+        {
+          "id": "v1.9:export-formats.standard",
+          "logical_key": "export-formats.standard",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Standard download format"
+          }
+        },
+        {
+          "id": "v1.9:export-formats.api",
+          "logical_key": "export-formats.api",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "JSON files"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "guest-sharing",
+      "revision_id": "v1.9:guest-sharing",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Guest access to shared reports",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/guest-sharing.md",
+      "passages": [
+        {
+          "id": "v1.9:guest-sharing.viewing",
+          "logical_key": "guest-sharing.viewing",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "heading": "View a report shared with you"
+          }
+        },
+        {
+          "id": "v1.9:guest-sharing.downloads",
+          "logical_key": "guest-sharing.downloads",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Download permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "schedule-reports",
+      "revision_id": "v1.9:schedule-reports",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Create a recurring report export",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/schedule-reports.md",
+      "passages": [
+        {
+          "id": "v1.9:schedule-reports.menu",
+          "logical_key": "schedule-reports.menu",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Open the scheduling page"
+          }
+        },
+        {
+          "id": "v1.9:schedule-reports.access",
+          "logical_key": "schedule-reports.access",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Availability"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "file-limits",
+      "revision_id": "v1.9:file-limits",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Report export limits",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/file-limits.md",
+      "passages": [
+        {
+          "id": "v1.9:file-limits.row-cap",
+          "logical_key": "file-limits.row-cap",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum rows per file"
+          }
+        },
+        {
+          "id": "v1.9:file-limits.file-cap",
+          "logical_key": "file-limits.file-cap",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum file size"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "date-filters",
+      "revision_id": "v1.9:date-filters",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Choose a report date range",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/date-filters.md",
+      "passages": [
+        {
+          "id": "v1.9:date-filters.default",
+          "logical_key": "date-filters.default",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Relative date filters"
+          }
+        },
+        {
+          "id": "v1.9:date-filters.boundaries",
+          "logical_key": "date-filters.boundaries",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How day boundaries are handled"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-download",
+      "revision_id": "v1.9:api-download",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Create a report export using the API",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/api-download.md",
+      "passages": [
+        {
+          "id": "v1.9:api-download.create",
+          "logical_key": "api-download.create",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create an export job"
+          }
+        },
+        {
+          "id": "v1.9:api-download.poll",
+          "logical_key": "api-download.poll",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Check whether the job has finished"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-errors",
+      "revision_id": "v1.9:api-errors",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Troubleshoot report API errors",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/api-errors.md",
+      "passages": [
+        {
+          "id": "v1.9:api-errors.rate",
+          "logical_key": "api-errors.rate",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request throttled"
+          }
+        },
+        {
+          "id": "v1.9:api-errors.link",
+          "logical_key": "api-errors.link",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Expired download link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "expiring-links",
+      "revision_id": "v1.9:expiring-links",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Download link expiry",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/expiring-links.md",
+      "passages": [
+        {
+          "id": "v1.9:expiring-links.expiry",
+          "logical_key": "expiring-links.expiry",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How long a link works"
+          }
+        },
+        {
+          "id": "v1.9:expiring-links.renew",
+          "logical_key": "expiring-links.renew",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Get a fresh link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "plan-export-paths",
+      "revision_id": "v1.9:plan-export-paths",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Export several reports at once",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/plan-export-paths.md",
+      "passages": [
+        {
+          "id": "v1.9:plan-export-paths.free",
+          "logical_key": "plan-export-paths.free",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan"
+          }
+        },
+        {
+          "id": "v1.9:plan-export-paths.pro",
+          "logical_key": "plan-export-paths.pro",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan"
+          }
+        },
+        {
+          "id": "v1.9:plan-export-paths.bulk",
+          "logical_key": "plan-export-paths.bulk",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Which action to use"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "workspace-roles",
+      "revision_id": "v1.9:workspace-roles",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "What workspace roles can do",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/workspace-roles.md",
+      "passages": [
+        {
+          "id": "v1.9:workspace-roles.billing",
+          "logical_key": "workspace-roles.billing",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Billing controls"
+          }
+        },
+        {
+          "id": "v1.9:workspace-roles.views",
+          "logical_key": "workspace-roles.views",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Saving filters and creating views"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "filter-presets",
+      "revision_id": "v1.9:filter-presets",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Save report filter presets",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/filter-presets.md",
+      "passages": [
+        {
+          "id": "v1.9:filter-presets.menu",
+          "logical_key": "filter-presets.menu",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create a preset"
+          }
+        },
+        {
+          "id": "v1.9:filter-presets.privacy",
+          "logical_key": "filter-presets.privacy",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Preset visibility"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "audit-log",
+      "revision_id": "v1.9:audit-log",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Workspace audit log",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/audit-log.md",
+      "passages": [
+        {
+          "id": "v1.9:audit-log.retention",
+          "logical_key": "audit-log.retention",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Retention for Pro workspaces"
+          }
+        },
+        {
+          "id": "v1.9:audit-log.access",
+          "logical_key": "audit-log.access",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Access requirements"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "sharing-links",
+      "revision_id": "v1.9:sharing-links",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Copy a workspace report link",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/sharing-links.md",
+      "passages": [
+        {
+          "id": "v1.9:sharing-links.menu",
+          "logical_key": "sharing-links.menu",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Copy the link"
+          }
+        },
+        {
+          "id": "v1.9:sharing-links.login",
+          "logical_key": "sharing-links.login",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can open a workspace link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "available-regions",
+      "revision_id": "v1.9:available-regions",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Available workspace regions",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/available-regions.md",
+      "passages": [
+        {
+          "id": "v1.9:available-regions.supported",
+          "logical_key": "available-regions.supported",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Supported hosting regions"
+          }
+        },
+        {
+          "id": "v1.9:available-regions.move",
+          "logical_key": "available-regions.move",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request a region move"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "report-timezone",
+      "revision_id": "v1.9:report-timezone",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Time zones in reports and schedules",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/report-timezone.md",
+      "passages": [
+        {
+          "id": "v1.9:report-timezone.export",
+          "logical_key": "report-timezone.export",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Timestamps inside downloaded files"
+          }
+        },
+        {
+          "id": "v1.9:report-timezone.trigger",
+          "logical_key": "report-timezone.trigger",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "When a schedule runs"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "scheduled-email",
+      "revision_id": "v1.9:scheduled-email",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Email delivery for scheduled reports",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/scheduled-email.md",
+      "passages": [
+        {
+          "id": "v1.9:scheduled-email.recipients",
+          "logical_key": "scheduled-email.recipients",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can receive the email"
+          }
+        },
+        {
+          "id": "v1.9:scheduled-email.link",
+          "logical_key": "scheduled-email.link",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What the email contains"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "download-history",
+      "revision_id": "v1.9:download-history",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Find your previous downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/download-history.md",
+      "passages": [
+        {
+          "id": "v1.9:download-history.window",
+          "logical_key": "download-history.window",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "History window"
+          }
+        },
+        {
+          "id": "v1.9:download-history.access",
+          "logical_key": "download-history.access",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Personal history"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "deleting-exports",
+      "revision_id": "v1.9:deleting-exports",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Remove an exported file",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/deleting-exports.md",
+      "passages": [
+        {
+          "id": "v1.9:deleting-exports.menu",
+          "logical_key": "deleting-exports.menu",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Delete the file"
+          }
+        },
+        {
+          "id": "v1.9:deleting-exports.impact",
+          "logical_key": "deleting-exports.impact",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What deletion affects"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "saved-views",
+      "revision_id": "v1.9:saved-views",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Saved report views",
+      "kind": "markdown",
+      "path": "sources/articles/v1.9/saved-views.md",
+      "passages": [
+        {
+          "id": "v1.9:saved-views.free-limit",
+          "logical_key": "saved-views.free-limit",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan limit"
+          }
+        },
+        {
+          "id": "v1.9:saved-views.pro-limit",
+          "logical_key": "saved-views.pro-limit",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan limit"
+          }
+        },
+        {
+          "id": "v1.9:saved-views.visibility",
+          "logical_key": "saved-views.visibility",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "heading": "View a shared saved view"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "download-report",
+      "revision_id": "v2.0:download-report",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Download an individual report",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/download-report.md",
+      "passages": [
+        {
+          "id": "v2.0:download-report.menu",
+          "logical_key": "download-report.menu",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Find the download button"
+          }
+        },
+        {
+          "id": "v2.0:download-report.contents",
+          "logical_key": "download-report.contents",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What is included"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "export-formats",
+      "revision_id": "v2.0:export-formats",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "File formats for report downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/export-formats.md",
+      "passages": [
+        {
+          "id": "v2.0:export-formats.standard",
+          "logical_key": "export-formats.standard",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Standard download format"
+          }
+        },
+        {
+          "id": "v2.0:export-formats.api",
+          "logical_key": "export-formats.api",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "JSON files"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "guest-sharing",
+      "revision_id": "v2.0:guest-sharing",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Guest access to shared reports",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/guest-sharing.md",
+      "passages": [
+        {
+          "id": "v2.0:guest-sharing.viewing",
+          "logical_key": "guest-sharing.viewing",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "heading": "View a report shared with you"
+          }
+        },
+        {
+          "id": "v2.0:guest-sharing.downloads",
+          "logical_key": "guest-sharing.downloads",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Download permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "schedule-reports",
+      "revision_id": "v2.0:schedule-reports",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Create a recurring report export",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/schedule-reports.md",
+      "passages": [
+        {
+          "id": "v2.0:schedule-reports.menu",
+          "logical_key": "schedule-reports.menu",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Open the scheduling page"
+          }
+        },
+        {
+          "id": "v2.0:schedule-reports.access",
+          "logical_key": "schedule-reports.access",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Availability"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "file-limits",
+      "revision_id": "v2.0:file-limits",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Report export limits",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/file-limits.md",
+      "passages": [
+        {
+          "id": "v2.0:file-limits.row-cap",
+          "logical_key": "file-limits.row-cap",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum rows per file"
+          }
+        },
+        {
+          "id": "v2.0:file-limits.file-cap",
+          "logical_key": "file-limits.file-cap",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Maximum file size"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "date-filters",
+      "revision_id": "v2.0:date-filters",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Choose a report date range",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/date-filters.md",
+      "passages": [
+        {
+          "id": "v2.0:date-filters.default",
+          "logical_key": "date-filters.default",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Relative date filters"
+          }
+        },
+        {
+          "id": "v2.0:date-filters.boundaries",
+          "logical_key": "date-filters.boundaries",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How day boundaries are handled"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-download",
+      "revision_id": "v2.0:api-download",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Create a report export using the API",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/api-download.md",
+      "passages": [
+        {
+          "id": "v2.0:api-download.create",
+          "logical_key": "api-download.create",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create an export job"
+          }
+        },
+        {
+          "id": "v2.0:api-download.poll",
+          "logical_key": "api-download.poll",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Check whether the job has finished"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "api-errors",
+      "revision_id": "v2.0:api-errors",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Troubleshoot report API errors",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/api-errors.md",
+      "passages": [
+        {
+          "id": "v2.0:api-errors.rate",
+          "logical_key": "api-errors.rate",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request throttled"
+          }
+        },
+        {
+          "id": "v2.0:api-errors.link",
+          "logical_key": "api-errors.link",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Expired download link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "expiring-links",
+      "revision_id": "v2.0:expiring-links",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Download link expiry",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/expiring-links.md",
+      "passages": [
+        {
+          "id": "v2.0:expiring-links.expiry",
+          "logical_key": "expiring-links.expiry",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "How long a link works"
+          }
+        },
+        {
+          "id": "v2.0:expiring-links.renew",
+          "logical_key": "expiring-links.renew",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Get a fresh link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "plan-export-paths",
+      "revision_id": "v2.0:plan-export-paths",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Export several reports at once",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/plan-export-paths.md",
+      "passages": [
+        {
+          "id": "v2.0:plan-export-paths.free",
+          "logical_key": "plan-export-paths.free",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan"
+          }
+        },
+        {
+          "id": "v2.0:plan-export-paths.pro",
+          "logical_key": "plan-export-paths.pro",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan"
+          }
+        },
+        {
+          "id": "v2.0:plan-export-paths.bulk",
+          "logical_key": "plan-export-paths.bulk",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Which action to use"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "workspace-roles",
+      "revision_id": "v2.0:workspace-roles",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "What workspace roles can do",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/workspace-roles.md",
+      "passages": [
+        {
+          "id": "v2.0:workspace-roles.billing",
+          "logical_key": "workspace-roles.billing",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Billing controls"
+          }
+        },
+        {
+          "id": "v2.0:workspace-roles.views",
+          "logical_key": "workspace-roles.views",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Saving filters and creating views"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "filter-presets",
+      "revision_id": "v2.0:filter-presets",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Save report filter presets",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/filter-presets.md",
+      "passages": [
+        {
+          "id": "v2.0:filter-presets.menu",
+          "logical_key": "filter-presets.menu",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Create a preset"
+          }
+        },
+        {
+          "id": "v2.0:filter-presets.privacy",
+          "logical_key": "filter-presets.privacy",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Preset visibility"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "audit-log",
+      "revision_id": "v2.0:audit-log",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Workspace audit log",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/audit-log.md",
+      "passages": [
+        {
+          "id": "v2.0:audit-log.retention",
+          "logical_key": "audit-log.retention",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Retention for Pro workspaces"
+          }
+        },
+        {
+          "id": "v2.0:audit-log.access",
+          "logical_key": "audit-log.access",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Access requirements"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "sharing-links",
+      "revision_id": "v2.0:sharing-links",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Copy a workspace report link",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/sharing-links.md",
+      "passages": [
+        {
+          "id": "v2.0:sharing-links.menu",
+          "logical_key": "sharing-links.menu",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Copy the link"
+          }
+        },
+        {
+          "id": "v2.0:sharing-links.login",
+          "logical_key": "sharing-links.login",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can open a workspace link"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "available-regions",
+      "revision_id": "v2.0:available-regions",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Available workspace regions",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/available-regions.md",
+      "passages": [
+        {
+          "id": "v2.0:available-regions.supported",
+          "logical_key": "available-regions.supported",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Supported hosting regions"
+          }
+        },
+        {
+          "id": "v2.0:available-regions.move",
+          "logical_key": "available-regions.move",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Request a region move"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "report-timezone",
+      "revision_id": "v2.0:report-timezone",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Time zones in reports and schedules",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/report-timezone.md",
+      "passages": [
+        {
+          "id": "v2.0:report-timezone.export",
+          "logical_key": "report-timezone.export",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Timestamps inside downloaded files"
+          }
+        },
+        {
+          "id": "v2.0:report-timezone.trigger",
+          "logical_key": "report-timezone.trigger",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "When a schedule runs"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "scheduled-email",
+      "revision_id": "v2.0:scheduled-email",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Email delivery for scheduled reports",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/scheduled-email.md",
+      "passages": [
+        {
+          "id": "v2.0:scheduled-email.recipients",
+          "logical_key": "scheduled-email.recipients",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Who can receive the email"
+          }
+        },
+        {
+          "id": "v2.0:scheduled-email.link",
+          "logical_key": "scheduled-email.link",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What the email contains"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "download-history",
+      "revision_id": "v2.0:download-history",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Find your previous downloads",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/download-history.md",
+      "passages": [
+        {
+          "id": "v2.0:download-history.window",
+          "logical_key": "download-history.window",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "History window"
+          }
+        },
+        {
+          "id": "v2.0:download-history.access",
+          "logical_key": "download-history.access",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Personal history"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "deleting-exports",
+      "revision_id": "v2.0:deleting-exports",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Remove an exported file",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/deleting-exports.md",
+      "passages": [
+        {
+          "id": "v2.0:deleting-exports.menu",
+          "logical_key": "deleting-exports.menu",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Delete the file"
+          }
+        },
+        {
+          "id": "v2.0:deleting-exports.impact",
+          "logical_key": "deleting-exports.impact",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "What deletion affects"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "saved-views",
+      "revision_id": "v2.0:saved-views",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Saved report views",
+      "kind": "markdown",
+      "path": "sources/articles/v2.0/saved-views.md",
+      "passages": [
+        {
+          "id": "v2.0:saved-views.free-limit",
+          "logical_key": "saved-views.free-limit",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Free plan limit"
+          }
+        },
+        {
+          "id": "v2.0:saved-views.pro-limit",
+          "logical_key": "saved-views.pro-limit",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": null
+          },
+          "locator": {
+            "heading": "Pro plan limit"
+          }
+        },
+        {
+          "id": "v2.0:saved-views.visibility",
+          "logical_key": "saved-views.visibility",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "heading": "View a shared saved view"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "release-notes",
+      "revision_id": "v1.8:release-notes",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Cedarline Reports release notes",
+      "kind": "markdown",
+      "path": "sources/release-notes/v1.8/release-notes.md",
+      "passages": [
+        {
+          "id": "v1.8:release-notes.overview",
+          "logical_key": "release-notes.overview",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Report downloads"
+          }
+        },
+        {
+          "id": "v1.8:release-notes.schedule",
+          "logical_key": "release-notes.schedule",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Scheduled exports"
+          }
+        },
+        {
+          "id": "v1.8:release-notes.access",
+          "logical_key": "release-notes.access",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "release-notes",
+      "revision_id": "v1.9:release-notes",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Cedarline Reports release notes",
+      "kind": "markdown",
+      "path": "sources/release-notes/v1.9/release-notes.md",
+      "passages": [
+        {
+          "id": "v1.9:release-notes.overview",
+          "logical_key": "release-notes.overview",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Report downloads"
+          }
+        },
+        {
+          "id": "v1.9:release-notes.schedule",
+          "logical_key": "release-notes.schedule",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Scheduled exports"
+          }
+        },
+        {
+          "id": "v1.9:release-notes.access",
+          "logical_key": "release-notes.access",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "release-notes",
+      "revision_id": "v2.0:release-notes",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Cedarline Reports release notes",
+      "kind": "markdown",
+      "path": "sources/release-notes/v2.0/release-notes.md",
+      "passages": [
+        {
+          "id": "v2.0:release-notes.overview",
+          "logical_key": "release-notes.overview",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Report downloads"
+          }
+        },
+        {
+          "id": "v2.0:release-notes.schedule",
+          "logical_key": "release-notes.schedule",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "heading": "Scheduled exports"
+          }
+        },
+        {
+          "id": "v2.0:release-notes.access",
+          "logical_key": "release-notes.access",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": null,
+            "roles": null
+          },
+          "locator": {
+            "heading": "Permissions"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "permissions",
+      "revision_id": "v1.8:permissions",
+      "release": "v1.8",
+      "effective_date": "2026-07-06",
+      "title": "Report permissions by plan and role",
+      "kind": "csv",
+      "path": "sources/permissions/v1.8/report-permissions.csv",
+      "passages": [
+        {
+          "id": "v1.8:permissions.free_member_download",
+          "logical_key": "permissions.free_member_download",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "free_member_download",
+            "row_number_including_header": 2
+          }
+        },
+        {
+          "id": "v1.8:permissions.free_workspace_admin_download",
+          "logical_key": "permissions.free_workspace_admin_download",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "free_workspace_admin_download",
+            "row_number_including_header": 3
+          }
+        },
+        {
+          "id": "v1.8:permissions.free_guest_shared_view",
+          "logical_key": "permissions.free_guest_shared_view",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "free_guest_shared_view",
+            "row_number_including_header": 4
+          }
+        },
+        {
+          "id": "v1.8:permissions.pro_member_download",
+          "logical_key": "permissions.pro_member_download",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_member_download",
+            "row_number_including_header": 5
+          }
+        },
+        {
+          "id": "v1.8:permissions.pro_workspace_admin_download",
+          "logical_key": "permissions.pro_workspace_admin_download",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_workspace_admin_download",
+            "row_number_including_header": 6
+          }
+        },
+        {
+          "id": "v1.8:permissions.pro_guest_shared_view",
+          "logical_key": "permissions.pro_guest_shared_view",
+          "release": "v1.8",
+          "effective_date": "2026-07-06",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_guest_shared_view",
+            "row_number_including_header": 7
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "permissions",
+      "revision_id": "v1.9:permissions",
+      "release": "v1.9",
+      "effective_date": "2026-09-14",
+      "title": "Report permissions by plan and role",
+      "kind": "csv",
+      "path": "sources/permissions/v1.9/report-permissions.csv",
+      "passages": [
+        {
+          "id": "v1.9:permissions.free_member_download",
+          "logical_key": "permissions.free_member_download",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "free_member_download",
+            "row_number_including_header": 2
+          }
+        },
+        {
+          "id": "v1.9:permissions.free_workspace_admin_download",
+          "logical_key": "permissions.free_workspace_admin_download",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "free_workspace_admin_download",
+            "row_number_including_header": 3
+          }
+        },
+        {
+          "id": "v1.9:permissions.free_guest_shared_view",
+          "logical_key": "permissions.free_guest_shared_view",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "free_guest_shared_view",
+            "row_number_including_header": 4
+          }
+        },
+        {
+          "id": "v1.9:permissions.pro_member_download",
+          "logical_key": "permissions.pro_member_download",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_member_download",
+            "row_number_including_header": 5
+          }
+        },
+        {
+          "id": "v1.9:permissions.pro_workspace_admin_download",
+          "logical_key": "permissions.pro_workspace_admin_download",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_workspace_admin_download",
+            "row_number_including_header": 6
+          }
+        },
+        {
+          "id": "v1.9:permissions.pro_guest_shared_view",
+          "logical_key": "permissions.pro_guest_shared_view",
+          "release": "v1.9",
+          "effective_date": "2026-09-14",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_guest_shared_view",
+            "row_number_including_header": 7
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "permissions",
+      "revision_id": "v2.0:permissions",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Report permissions by plan and role",
+      "kind": "csv",
+      "path": "sources/permissions/v2.0/report-permissions.csv",
+      "passages": [
+        {
+          "id": "v2.0:permissions.free_member_download",
+          "logical_key": "permissions.free_member_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "free_member_download",
+            "row_number_including_header": 2
+          }
+        },
+        {
+          "id": "v2.0:permissions.free_workspace_admin_download",
+          "logical_key": "permissions.free_workspace_admin_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "free_workspace_admin_download",
+            "row_number_including_header": 3
+          }
+        },
+        {
+          "id": "v2.0:permissions.free_guest_shared_view",
+          "logical_key": "permissions.free_guest_shared_view",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "free_guest_shared_view",
+            "row_number_including_header": 4
+          }
+        },
+        {
+          "id": "v2.0:permissions.free_guest_download",
+          "logical_key": "permissions.free_guest_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "free"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "free_guest_download",
+            "row_number_including_header": 5
+          }
+        },
+        {
+          "id": "v2.0:permissions.pro_member_download",
+          "logical_key": "permissions.pro_member_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "member"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_member_download",
+            "row_number_including_header": 6
+          }
+        },
+        {
+          "id": "v2.0:permissions.pro_workspace_admin_download",
+          "logical_key": "permissions.pro_workspace_admin_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_workspace_admin_download",
+            "row_number_including_header": 7
+          }
+        },
+        {
+          "id": "v2.0:permissions.pro_guest_shared_view",
+          "logical_key": "permissions.pro_guest_shared_view",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_guest_shared_view",
+            "row_number_including_header": 8
+          }
+        },
+        {
+          "id": "v2.0:permissions.pro_guest_download",
+          "logical_key": "permissions.pro_guest_download",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "guest"
+            ]
+          },
+          "locator": {
+            "row_id": "pro_guest_download",
+            "row_number_including_header": 9
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "admin-guide",
+      "revision_id": "v2.0:admin-guide",
+      "release": "v2.0",
+      "effective_date": "2026-11-09",
+      "title": "Cedarline Reports workspace admin guide",
+      "kind": "pdf",
+      "path": "sources/guides/v2.0/cedarline-admin-guide.pdf",
+      "passages": [
+        {
+          "id": "v2.0:admin-guide.readiness",
+          "logical_key": "admin-guide.readiness",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "page": 1,
+            "heading": "Review access before release"
+          }
+        },
+        {
+          "id": "v2.0:admin-guide.retention",
+          "logical_key": "admin-guide.retention",
+          "release": "v2.0",
+          "effective_date": "2026-11-09",
+          "scope": {
+            "plans": [
+              "pro"
+            ],
+            "roles": [
+              "workspace_admin"
+            ]
+          },
+          "locator": {
+            "page": 2,
+            "heading": "Audit log retention"
+          }
+        }
+      ]
+    }
+  ]
+}

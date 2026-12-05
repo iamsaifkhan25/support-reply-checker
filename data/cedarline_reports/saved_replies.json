@@ -1,0 +1,484 @@
+{
+  "replies": [
+    {
+      "id": "R01",
+      "text": "To download your report, go to Settings → Download report.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R02",
+      "text": "Your download includes rows that match the filters you selected.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R03",
+      "text": "Go to Settings → Download report. The downloaded file is CSV.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R04",
+      "text": "Reports can be downloaded as CSV using the download button.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R05",
+      "text": "Download the report as an Excel file.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R06",
+      "text": "For JSON, use the Reports API. The web download button doesn't offer JSON.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R07",
+      "text": "Guests can download reports from Reports → Download report.",
+      "scope": {
+        "plan": null,
+        "role": "guest"
+      }
+    },
+    {
+      "id": "R08",
+      "text": "Guests can view a report if it was explicitly shared with them.",
+      "scope": {
+        "plan": null,
+        "role": "guest"
+      }
+    },
+    {
+      "id": "R09",
+      "text": "A Pro guest can download an Excel file for a report explicitly shared with them.",
+      "scope": {
+        "plan": "pro",
+        "role": "guest"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "On Pro, workspace admins use Settings → Scheduled exports to set up a schedule.",
+      "scope": {
+        "plan": "pro",
+        "role": "workspace_admin"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "As a workspace admin on Pro, use Reports → Schedules to set up a recurring export.",
+      "scope": {
+        "plan": "pro",
+        "role": "workspace_admin"
+      }
+    },
+    {
+      "id": "R12",
+      "text": "Recurring exports require a Pro workspace and the Workspace admin role.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R13",
+      "text": "The maximum file has 10,000 report rows.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R14",
+      "text": "A generated report file can be at most 25 MB.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R15",
+      "text": "Every report finishes exporting in 30 seconds.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R16",
+      "text": "New reports default to Last 7 days.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R17",
+      "text": "Day ranges start and finish in your workspace time zone.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R18",
+      "text": "The date menu has a Previous fiscal quarter shortcut.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R19",
+      "text": "To create a report export job, send POST /v1/export-jobs.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R20",
+      "text": "Poll GET /jobs/{job_id} to see when an export is ready.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R21",
+      "text": "The job status endpoint returns a percent_complete property.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R22",
+      "text": "If an export is throttled, the response contains RATE_LIMIT.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R23",
+      "text": "EXPORT_LINK_EXPIRED (410) means you need a fresh link.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R24",
+      "text": "Retry a throttled export after exactly 15 seconds.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R25",
+      "text": "The file's download link is valid for 24 hours after creation.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R26",
+      "text": "The person who generated the export can issue a fresh link with a different URL.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R27",
+      "text": "Download links can be password-protected.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R28",
+      "text": "To export several reports, go to Settings → Export report.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R29",
+      "text": "On Pro, go to Reports → Export report to start a bulk export.",
+      "scope": {
+        "plan": "pro",
+        "role": null
+      }
+    },
+    {
+      "id": "R30",
+      "text": "On Free, bulk-export the selected reports using Settings → Export report.",
+      "scope": {
+        "plan": "free",
+        "role": null
+      }
+    },
+    {
+      "id": "R31",
+      "text": "You'll need Workspace admin permissions to manage billing.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R32",
+      "text": "Workspace members can save filters and create saved views.",
+      "scope": {
+        "plan": null,
+        "role": "member"
+      }
+    },
+    {
+      "id": "R33",
+      "text": "Guests can invite other guests into their workspace.",
+      "scope": {
+        "plan": null,
+        "role": "guest"
+      }
+    },
+    {
+      "id": "R34",
+      "text": "Open Settings → Save preset to create a report filter preset.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R35",
+      "text": "A filter preset is visible only to the person who saved it.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R36",
+      "text": "Pro audit logs keep 90 days of workspace events.",
+      "scope": {
+        "plan": "pro",
+        "role": null
+      }
+    },
+    {
+      "id": "R37",
+      "text": "Audit events in a Pro workspace stay on record for 90 days.",
+      "scope": {
+        "plan": "pro",
+        "role": null
+      }
+    },
+    {
+      "id": "R38",
+      "text": "A workspace admin on Pro can export audit activity for a selected date range.",
+      "scope": {
+        "plan": "pro",
+        "role": "workspace_admin"
+      }
+    },
+    {
+      "id": "R39",
+      "text": "For the workspace link, use Share → Copy link.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R40",
+      "text": "Workspace links require members or admins to sign in and have report access.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R41",
+      "text": "You can add a password to a workspace link.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R42",
+      "text": "APAC hosting isn't available for workspaces.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R43",
+      "text": "Our APAC workspace region is Singapore.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R44",
+      "text": "Ask a workspace admin to open a support ticket for a region move.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R45",
+      "text": "Timestamps in a saved download are always in UTC.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R46",
+      "text": "Scheduled reports run at the time you set in the workspace's time zone.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R47",
+      "text": "During the daylight saving rollback, the scheduler runs a 1:30 AM job exactly once.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R48",
+      "text": "Only members and admins can receive scheduled report emails on Pro.",
+      "scope": {
+        "plan": "pro",
+        "role": null
+      }
+    },
+    {
+      "id": "R49",
+      "text": "The scheduled email links to the download and contains no attachment.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R50",
+      "text": "Guests can receive the scheduled report email.",
+      "scope": {
+        "plan": null,
+        "role": "guest"
+      }
+    },
+    {
+      "id": "R51",
+      "text": "Your export history covers the last seven days.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R52",
+      "text": "Look in download history for exports from the last 14 days.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R53",
+      "text": "Download history only lists downloads that you started.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R54",
+      "text": "Remove the export through Downloads → Delete file.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R55",
+      "text": "Deleting an export breaks its download link and leaves the saved report in place.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R56",
+      "text": "Support can recover a deleted export from backups for up to 60 days.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R57",
+      "text": "Free workspaces can keep up to three saved views.",
+      "scope": {
+        "plan": "free",
+        "role": null
+      }
+    },
+    {
+      "id": "R58",
+      "text": "On Pro, a workspace can keep a maximum of 20 saved views.",
+      "scope": {
+        "plan": "pro",
+        "role": null
+      }
+    },
+    {
+      "id": "R59",
+      "text": "Your workspace can keep up to five saved views.",
+      "scope": {
+        "plan": null,
+        "role": null
+      }
+    },
+    {
+      "id": "R60",
+      "text": "Members with report access can open its shared saved views.",
+      "scope": {
+        "plan": null,
+        "role": "member"
+      }
+    }
+  ]
+}

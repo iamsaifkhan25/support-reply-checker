@@ -1,0 +1,9 @@
+row_id,release,effective_date,plan,role,action,resource,access,file_format,condition
+free_member_download,v2.0,2026-11-09,free,member,download_report,workspace_report,allowed,xlsx,The user must have access to the report.
+free_workspace_admin_download,v2.0,2026-11-09,free,workspace_admin,download_report,workspace_report,allowed,xlsx,The user must have access to the report.
+free_guest_shared_view,v2.0,2026-11-09,free,guest,view_report,shared_report,allowed,,The report must be explicitly shared with that guest.
+free_guest_download,v2.0,2026-11-09,free,guest,download_report,shared_report,denied,,"A Free guest cannot download a report, including a report shared with them."
+pro_member_download,v2.0,2026-11-09,pro,member,download_report,workspace_report,allowed,xlsx,The user must have access to the report.
+pro_workspace_admin_download,v2.0,2026-11-09,pro,workspace_admin,download_report,workspace_report,allowed,xlsx,The user must have access to the report.
+pro_guest_shared_view,v2.0,2026-11-09,pro,guest,view_report,shared_report,allowed,,The report must be explicitly shared with that guest.
+pro_guest_download,v2.0,2026-11-09,pro,guest,download_report,shared_report,allowed,xlsx,The guest can download only a report explicitly shared with that guest.

@@ -1,0 +1,79 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1314 >>
+stream
+0.10 0.16 0.21 rg 0 633 612 159 re f
+0.11 0.39 0.34 rg 0 629 612 4 re f
+0.76 0.90 0.86 rg BT /F2 12 Tf 1 0 0 1 60 744 Tm (CEDARLINE REPORTS) Tj ET
+1 1 1 rg BT /F2 28 Tf 1 0 0 1 60 696 Tm (Workspace admin guide) Tj ET
+0.86 0.92 0.92 rg BT /F1 12 Tf 1 0 0 1 60 663 Tm (v2.0  |  Effective 2026-11-09) Tj ET
+0.13 0.18 0.23 rg BT /F2 22 Tf 1 0 0 1 60 578 Tm (Review access before release) Tj ET
+0.28 0.40 0.43 rg BT /F1 11 Tf 1 0 0 1 60 548 Tm (Applies to workspace admins on the Pro plan.) Tj ET
+0.84 0.89 0.88 RG 0.8 w 60 524 m 552 524 l S
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 495 Tm (Before publishing a report link, review the actions shown in the report) Tj ET
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 477 Tm (permissions table for the customer's plan and role.) Tj ET
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 437 Tm (The workspace admin can export the activity list for a selected date range) Tj ET
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 419 Tm (from the Pro audit log.) Tj ET
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 379 Tm (The audit export includes event types and timestamps for the selected dates.) Tj ET
+0.84 0.89 0.88 RG 0.8 w 60 85 m 552 85 l S
+0.28 0.40 0.43 rg BT /F1 10 Tf 1 0 0 1 60 64 Tm (Cedarline Reports admin guide) Tj ET
+0.28 0.40 0.43 rg BT /F1 10 Tf 1 0 0 1 523 64 Tm (1 / 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 962 >>
+stream
+0.10 0.16 0.21 rg 0 633 612 159 re f
+0.11 0.39 0.34 rg 0 629 612 4 re f
+0.76 0.90 0.86 rg BT /F2 12 Tf 1 0 0 1 60 744 Tm (CEDARLINE REPORTS) Tj ET
+1 1 1 rg BT /F2 28 Tf 1 0 0 1 60 696 Tm (Workspace admin guide) Tj ET
+0.86 0.92 0.92 rg BT /F1 12 Tf 1 0 0 1 60 663 Tm (v2.0  |  Effective 2026-11-09) Tj ET
+0.13 0.18 0.23 rg BT /F2 22 Tf 1 0 0 1 60 578 Tm (Audit log retention) Tj ET
+0.28 0.40 0.43 rg BT /F1 11 Tf 1 0 0 1 60 548 Tm (Applies to workspace admins on the Pro plan.) Tj ET
+0.84 0.89 0.88 RG 0.8 w 60 524 m 552 524 l S
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 495 Tm (The Pro audit log retains workspace events for 90 days.) Tj ET
+0.13 0.18 0.23 rg BT /F1 12 Tf 1 0 0 1 60 455 Tm (Workspace admins can open the audit log under workspace administration.) Tj ET
+0.84 0.89 0.88 RG 0.8 w 60 85 m 552 85 l S
+0.28 0.40 0.43 rg BT /F1 10 Tf 1 0 0 1 60 64 Tm (Cedarline Reports admin guide) Tj ET
+0.28 0.40 0.43 rg BT /F1 10 Tf 1 0 0 1 523 64 Tm (2 / 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Title (Cedarline Reports workspace admin guide v2.0) /Author (Cedarline Reports) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000001827 00000 n 
+0000001963 00000 n 
+0000002975 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+3078
+%%EOF

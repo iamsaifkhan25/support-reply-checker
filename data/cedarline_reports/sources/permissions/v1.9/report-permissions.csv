@@ -1,0 +1,7 @@
+row_id,release,effective_date,plan,role,action,resource,access,file_format,condition
+free_member_download,v1.9,2026-09-14,free,member,download_report,workspace_report,allowed,csv,The user must have access to the report.
+free_workspace_admin_download,v1.9,2026-09-14,free,workspace_admin,download_report,workspace_report,allowed,csv,The user must have access to the report.
+free_guest_shared_view,v1.9,2026-09-14,free,guest,view_report,shared_report,allowed,,The report must be explicitly shared with that guest.
+pro_member_download,v1.9,2026-09-14,pro,member,download_report,workspace_report,allowed,csv,The user must have access to the report.
+pro_workspace_admin_download,v1.9,2026-09-14,pro,workspace_admin,download_report,workspace_report,allowed,csv,The user must have access to the report.
+pro_guest_shared_view,v1.9,2026-09-14,pro,guest,view_report,shared_report,allowed,,The report must be explicitly shared with that guest.

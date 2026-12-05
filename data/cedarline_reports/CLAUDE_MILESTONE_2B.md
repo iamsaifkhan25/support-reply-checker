@@ -1,0 +1,22 @@
+# Milestone 2B · Version-aware search on the Cedarline Reports corpus
+
+Continue Support Reply Checker in `C:\Dev\Checker`. Read the repo and the adjacent `README.md` first. Build the next piece around the attached fictional corpus. Keep the rule checker, the Milestone 2A claim verdicts, and the current tests available for comparison. The user is the product lead and will accept the feature using the cases below.
+
+## Scope
+
+1. **Load the corpus.** Read the manifest and parse Markdown by heading, CSV by row with its column headers, and the guide by PDF page. Keep the original evidence ID, exact text or rendered row, source location, release, effective date, and known role or plan. Report unreadable source files and keep their unsupported content out of the search results.
+2. **Compare search methods.** Keep the existing BM25 approach as the baseline. Add an optional local embedding model with a small vector store on disk or in memory, then combine keyword and semantic hits for hybrid search. Use a compact CPU-friendly model if the environment can run one; put its dependency and setup in the README. Filter by release before ranking. If the plan is unspecified, retrieve the competing plan rows so a later verifier can see the distinction. This local corpus fits a simple similarity search. A shared PostgreSQL/pgvector index is the longer-term option when scale or multiple workspaces justify it.
+3. **Measure retrieval.** Report keyword, semantic-only, and hybrid top-five evidence coverage on the same cases, with examples of misses. Use the 35 development cases to tune the approach. Hold back the 25 reserved cases for the final comparison. Only the manifest's source files belong in the index. Evaluation labels stay in the scorer. Tests can use deterministic substitutes, and benchmark numbers for semantic search must come from a real local embedding run. If the local model is unavailable, finish and report the keyword baseline and identify the setup needed for the other runs.
+4. **Carry the evidence into review.** Demonstrate an old-vs-new passage comparison for the moved download button, and retrieve the correct v2.0 CSV row for a Pro guest. Show that the matching v1.9 guest question lacks download evidence and that the v2.0 audit case brings back both conflicting sources, including the PDF page. Preserve the current UI and offline tests. Add a documented CLI or equivalent repeatable entry point for the corpus and retrieval benchmark.
+
+## Budget and later handoff
+
+This milestone uses local processing and spends $0 in API credits. Keep paid calls outside the test suite and outside the public demo. Keep Milestone 2A's recorded results explicitly labeled as recorded results.
+
+When Saif starts the live verifier milestone, add one configurable OpenAI adapter through the existing model interface. Run a small synthetic comparison with GPT-6 Luna if available in the account. Use explicit live mode, maximum input and output sizes, no automatic model switching, and a persisted project spend ledger. Reserve a conservative upper estimate before each call, count retries against the same budget, and reconcile using returned usage. Start with an app cap of $0.50 for the first live evaluation. Store replayable results with the model, configuration, prompt and evidence revision so edited sources cannot reuse old conclusions. Keep the demo public only in offline/replay mode.
+
+The later review queue should calculate source changes from stable section or row IDs and track which saved replies cited each passage. Start a recheck with the changed source and its dependent replies. Also look for replies in the same version and plan scope that match the changed text. That finds cases where new evidence contradicts a reply that previously depended on a different document. The reviewer should see each claim with its applicable version, role or plan, a verified quote, and the option to approve, edit, or reject a draft. An omitted claim, missing condition, or unresolved conflict goes to Needs review. Verify citation IDs, version and exact quote in code, and evaluate whether the quotes actually support the claims.
+
+## What to report
+
+Stop at Milestone 2B. Give the test commands and actual test results, retrieval scores with their case counts, any embedding setup that remains, and one manual demo Saif can reproduce. Distinguish scoring on fixtures from measurement of a real model. Continue the model adapter and the review queue as their own milestones.
