@@ -24,7 +24,9 @@ Flow for each saved reply
    A suggestion is only ever returned with Update needed.
 
 The model is behind a tiny interface (ModelClient.complete), so tests use
-FakeModel with recorded responses and never touch the network.
+FakeModel with recorded responses and never touch the network. Two real
+clients implement it: AnthropicModel (the app's AI check) and OpenAIModel
+(Milestone 3A, used by verify_corpus.py under a spend ledger).
 """
 
 from __future__ import annotations
@@ -32,6 +34,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable, Mapping, Optional, Protocol, Union
@@ -49,6 +53,8 @@ from .base import (
 from .retrieval import CURRENT_PREFIX, PREVIOUS_PREFIX, IndexedPassage, index_article, retrieve
 
 DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_OPENAI_MODEL = "gpt-6-luna"
+OPENAI_BASE_URL = "https://api.openai.com/v1"
 DEFAULT_EFFORT = "high"
 DEFAULT_TOP_K = 4
 
@@ -151,7 +157,16 @@ def build_prompt(
 
 
 class ModelError(Exception):
-    """The model could not produce a usable answer for one reply."""
+    """The model could not produce a usable answer for one reply.
+
+    `usage` carries the provider's token counts when it billed the call anyway
+    (for example an answer cut off at the output limit), so a spend ledger can
+    reconcile it. None means the usage is unknown.
+    """
+
+    def __init__(self, message: str = "", usage: Optional[dict] = None):
+        super().__init__(message)
+        self.usage = usage
 
 
 @dataclass
@@ -164,12 +179,15 @@ class ModelRequest:
     system: str
     prompt: str
     schema: dict
+    max_output_tokens: Optional[int] = None    # None: the client's own default
+    schema_name: str = "reply_check"
 
 
 @dataclass
 class ModelResponse:
     data: dict
     served_by: str
+    usage: Optional[dict] = None   # {"input_tokens": .., "output_tokens": ..} when the provider reports it
 
 
 class ModelClient(Protocol):
@@ -276,6 +294,118 @@ class AnthropicModel:
         except json.JSONDecodeError as exc:
             raise ModelError("The model's answer wasn't valid JSON.") from exc
         return ModelResponse(data, getattr(response, "model", None) or self.name)
+
+
+Transport = Callable[[str, dict, bytes, float], tuple[int, bytes]]
+
+
+def _urllib_post(url: str, headers: dict, body: bytes, timeout: float) -> tuple[int, bytes]:
+    """One HTTP POST with the standard library. urllib never retries."""
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read() or b""
+
+
+def _usage(data: dict) -> Optional[dict]:
+    u = data.get("usage") if isinstance(data, dict) else None
+    if not isinstance(u, dict) or "input_tokens" not in u or "output_tokens" not in u:
+        return None
+    return {
+        "input_tokens": int(u.get("input_tokens") or 0),
+        "output_tokens": int(u.get("output_tokens") or 0),
+        "cached_input_tokens": int((u.get("input_tokens_details") or {}).get("cached_tokens") or 0),
+        "reasoning_tokens": int((u.get("output_tokens_details") or {}).get("reasoning_tokens") or 0),
+    }
+
+
+class OpenAIModel:
+    """An OpenAI model through the Responses API with structured output (Milestone 3A).
+
+    Uses only the standard library, so it needs no extra package. It sends
+    exactly one HTTP request per `complete()` call: no automatic retries and
+    no model fallback (the configured model is the only one ever requested,
+    and an answer served by a different model is rejected). `store` is off.
+
+    Every result carries the returned token usage, also when the call fails
+    after the provider billed it (ModelError.usage), so the caller can
+    reconcile its spend ledger. `transport` lets tests replace the HTTP call.
+    """
+
+    def __init__(self, model: str = DEFAULT_OPENAI_MODEL, api_key: Optional[str] = None,
+                 max_output_tokens: int = 4000, reasoning_effort: Optional[str] = None,
+                 timeout: float = 120.0, base_url: str = OPENAI_BASE_URL,
+                 transport: Optional[Transport] = None):
+        self.name = model
+        self.api_key = api_key
+        self.max_output_tokens = max_output_tokens
+        self.reasoning_effort = reasoning_effort
+        self.timeout = timeout
+        self.base_url = base_url.rstrip("/")
+        self.transport = transport or _urllib_post
+        self.calls = 0
+
+    def request_body(self, request: ModelRequest) -> dict:
+        body = {
+            "model": self.name,
+            "instructions": request.system,
+            "input": request.prompt,
+            "max_output_tokens": request.max_output_tokens or self.max_output_tokens,
+            "text": {"format": {"type": "json_schema", "name": request.schema_name,
+                                "schema": request.schema, "strict": True}},
+            "store": False,
+        }
+        if self.reasoning_effort:
+            body["reasoning"] = {"effort": self.reasoning_effort}
+        return body
+
+    def complete(self, request: ModelRequest) -> ModelResponse:
+        if not self.api_key:
+            raise ModelError("OPENAI_API_KEY is not set.")
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        body = json.dumps(self.request_body(request)).encode("utf-8")
+        self.calls += 1
+        try:
+            status, raw = self.transport(f"{self.base_url}/responses", headers, body, self.timeout)
+        except Exception as exc:  # timeout, DNS, connection reset: the provider may or may not have billed it
+            raise ModelError(f"Could not reach the OpenAI API ({type(exc).__name__}). Usage unknown.") from exc
+        try:
+            data = json.loads(raw.decode("utf-8")) if raw else {}
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            data = {}
+        usage = _usage(data)
+        if status != 200:
+            err = data.get("error") if isinstance(data, dict) else None
+            message = (err or {}).get("message") if isinstance(err, dict) else None
+            raise ModelError(f"OpenAI API error {status}: {message or 'no details'}", usage)
+
+        served = str(data.get("model") or "")
+        if served and not served.startswith(self.name):
+            raise ModelError(f"Answer came from {served}, not {self.name}; rejected (no model fallback).", usage)
+        if data.get("status") == "incomplete":
+            reason = (data.get("incomplete_details") or {}).get("reason") or "unknown"
+            raise ModelError(f"The model's answer was incomplete ({reason}).", usage)
+        if data.get("status") not in (None, "completed"):
+            raise ModelError(f"The response status was {data.get('status')!r}.", usage)
+
+        texts, refusal = [], None
+        for item in data.get("output") or []:
+            if item.get("type") != "message":
+                continue
+            for part in item.get("content") or []:
+                if part.get("type") == "output_text":
+                    texts.append(part.get("text") or "")
+                elif part.get("type") == "refusal":
+                    refusal = part.get("refusal") or "refused"
+        if refusal is not None:
+            raise ModelError(f"The model declined to check this reply: {refusal}", usage)
+        try:
+            parsed = json.loads("".join(texts))
+        except json.JSONDecodeError as exc:
+            raise ModelError("The model's answer wasn't valid JSON.", usage) from exc
+        return ModelResponse(parsed, served or self.name, usage)
 
 
 # ---------------------------------------------------------------------------

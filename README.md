@@ -1,9 +1,10 @@
-# Support Reply Checker — Milestone 2B
+# Support Reply Checker — Milestone 3A
 
 A local page where a support lead checks whether saved customer replies still
 match an updated Help Centre article, plus (Milestone 2B) a version-aware
 search over the Cedarline Reports demo corpus. See
-[Corpus search](#corpus-search-milestone-2b) below. Two checkers, chosen on the page:
+[Corpus search](#corpus-search-milestone-2b) below. Milestone 3A adds a budgeted
+[claim verifier](#claim-verifier-milestone-3a) that uses an OpenAI model. Two checkers, chosen on the page:
 
 * **Local check**: simple Python text rules, no model, no network. Always available.
   Conservative: when unsure it says *Needs review*, never *Still correct*.
@@ -225,6 +226,163 @@ benchmark scores. To also run the product cases against the live local model:
 $env:CHECKER_REAL_EMBEDDINGS="1"; python -m unittest tests.test_corpus
 ```
 
+## Claim verifier (Milestone 3A)
+
+`verify_corpus.py` takes a saved Cedarline reply and retrieves evidence from
+its previous and current release. One OpenAI model checks each claim. Python
+code checks every citation and decides a status a support lead can review.
+The paid pilot runs only when you start it with `--live`.
+
+### Setup
+
+No new package is needed. The OpenAI adapter uses Python's standard library.
+Retrieval uses the Milestone 2B semantic search (`requirements-search.txt`,
+already installed). For the live run, put your key in the environment of the
+shell you run it from. It is never written to a file:
+
+```
+$env:OPENAI_API_KEY = "sk-..."        # PowerShell, this window only
+set OPENAI_API_KEY=sk-...             # cmd
+```
+
+### Commands
+
+```
+python verify_corpus.py --estimate                        # offline: cases, model, upper cost bound
+python verify_corpus.py --estimate --budget-usd 0.50      # ... and whether it fits the cap
+python verify_corpus.py --live --budget-usd 0.50          # paid pilot: 10 requests at most
+python verify_corpus.py --score runs/verify-<run id>.json # offline: re-score a saved run
+```
+
+The pilot uses these 10 development replies: R01, R03, R04, R07, R09, R11,
+R22, R28, R32 and R35. The 25 held-out cases are reserved for the final
+evaluation and are never used here. Options include `--cases R01,R07`,
+`--model` (default `gpt-6-luna`, or set `CHECKER_OPENAI_MODEL`),
+`--method semantic|keyword|hybrid` (default `semantic`),
+`--top 5`, `--max-output-tokens 4000`, `--max-input-tokens 16000`,
+`--reasoning-effort` (sent only if given),
+`--price-input-per-mtok` / `--price-output-per-mtok`, `--ledger` and `--out`.
+
+### What `--live` does
+
+* It reads `OPENAI_API_KEY` from the environment. Without the key, nothing is sent.
+* It prints the same estimate as `--estimate` first.
+* It sends replies **one at a time**, with **at most one request per reply**.
+  There are **no automatic retries** and **no model fallback**. If an answer
+  comes back from a model other than the one requested, it's rejected (dated
+  snapshots such as `gpt-6-luna-2026-…` are accepted). Requests use the
+  Responses API with a strict JSON schema and `store: false`.
+* **Spend ledger** (`runs/spend-ledger.json`, shared by every run). Before each
+  request, the run reserves that request's estimated maximum. The reservation
+  is written to disk before anything is sent. After the call, the entry is
+  reconciled to the cost of the returned token usage. If usage is unknown
+  (timeout, network error), the reservation stays as spend. The cap is
+  checked against the **whole ledger**, so running the pilot twice with
+  `--budget-usd 0.50` can't spend more than $0.50 in total. The run stops
+  before any request that would go over the cap and sends nothing after that
+  point.
+* **Run file** (`runs/verify-<run id>.json`). Each case gets a record with
+  the case ID, status, verified citations, every claim with any rejected
+  citations and the reason, model and `served_by`, token usage, estimated
+  maximum cost, actual cost, latency, retrieval method and retrieved IDs,
+  the prompt hash, the evidence revision hash and the raw model output. The
+  run ends with a score against the development labels and a **Run cost
+  summary**, also saved as `run_cost_summary` in JSON: calls sent, cost
+  calculated from returned usage, pending reservation count and dollars,
+  and remaining budget across the whole ledger. Run totals come from that
+  run's records, including billed failures; skipped cases add no calls or
+  cost. Pending reservations remain separate from usage-based cost.
+* `--score` sends no requests and prints **$0.00 in new API spend**. Its
+  original calls, usage cost and pending reservations are labeled
+  **historical**, and its remaining ledger budget is the snapshot at save
+  time. Scoring reads the saved records without changing the run or ledger.
+* `runs/` and `.env*` are in `.gitignore`.
+
+### Cost estimate
+
+The estimate is an upper bound, not an average. Input tokens are capped at
+the UTF-8 byte count of the instructions, prompt and schema plus 256, since
+a token always covers at least one byte. Output tokens are capped at
+`--max-output-tokens`, which also bounds reasoning tokens. The current
+`--estimate` output for the 10-case pilot is about 6,200–7,100 input tokens
+and at most 4,000 output tokens per request, or **at most $0.0027 per reply
+and $0.0266 for all 10**.
+
+Standard text-token prices are $0.10 per 1M input tokens, $0.01 per 1M
+cached input tokens and $0.50 per 1M output tokens, verified on 2026-12-06
+against the official [OpenAI GPT-6 Luna model page](https://developers.openai.com/api/docs/models/gpt-6-luna).
+Reservations use the full input rate; usage-based cost discounts returned
+cached input tokens and counts reasoning tokens once within output tokens.
+The pilot's input cap is below the model's long-context pricing threshold.
+Price overrides use their input rate for cached input too.
+
+### How a status is decided
+
+The model gets only the saved reply, its plan and role (or "unspecified"),
+and the retrieved passages. Each passage comes with its evidence ID,
+release, source location (file § heading, CSV row and line, or PDF page)
+and scope. Labels, expected citations and example corrections stay in
+`checker/verify_eval.py`, the scorer. For each claim, the model returns the
+exact span of the reply, a verdict, and citations. A citation is an
+evidence ID, an exact quote and a stance (`supports`, `contradicts`,
+`context` or `previous`). Code then checks the following
+(`checker/corpus_verify.py`):
+
+* Each span is text from the reply. Together the spans cover every content
+  word of the reply and every role or plan it names. Anything left out is
+  an omitted claim.
+* Each cited ID was retrieved for this case, from the right release.
+  Supporting, contradicting and context evidence must come from the current
+  release, and `previous` evidence from the previous release. Each quote
+  appears in that passage's text, ignoring only whitespace and curly
+  quotes. A permission row's condition must be part of the quote. Failures
+  are reported as `wrong_release`, `not_retrieved`, `unknown_id`,
+  `quote_not_in_source` or `condition_not_quoted`, and those citations are
+  dropped.
+* A claim that names a role or plan, such as "Guests can…", only counts as
+  verified by evidence that is scoped to that role or plan or names it. A
+  quote about the download path doesn't verify guest permission.
+  A download claim also needs a deciding quote about downloading (or a
+  permission row whose action is `download_report`). A valid guest-view
+  quote remains a valid citation but cannot settle guest downloads.
+* A plan- or role-specific rule can't settle a reply whose plan or role is
+  unspecified. The claim becomes `depends_on_audience`.
+* Verified evidence that both supports and contradicts a claim makes it
+  `conflicting`.
+
+Statuses:
+
+* **Still correct**: every claim is supported by a verified current quote.
+* **Update needed**: at least one claim is contradicted by a verified
+  current quote, and every other claim is supported. The corrected draft
+  must keep each supported claim's words, its condition words ("only",
+  "explicitly"…) and the roles and plans the reply names. It must also drop
+  the contradicted text.
+* **Needs review**: anything else, such as an omitted claim, missing,
+  invalid or conflicting evidence, an unclear role or plan, a draft that
+  fails the checks above, or a failed model call. No draft is shown.
+
+### Tests
+
+`python -B -m unittest -v` covers this milestone offline in
+`tests/test_verify.py`. The model is a fake provider or a stubbed HTTP
+transport, plus one local mock server for the real HTTP path. Retrieval
+replays the recorded MiniLM vectors. The tests cover:
+
+* the R07 omitted guest claim (a valid download-path quote still gives
+  Needs review), and a fake model misusing the valid v1.9 guest-view quote
+  as support for downloads (also Needs review);
+* an invented quote, a wrong-release citation, unretrieved and unknown IDs;
+* conflicting sources (R11) and a plan-specific rule on a reply with no plan (R28);
+* R03, which flags the menu path, keeps CSV and withholds a draft that drops CSV;
+* R09, which cites the v2.0 Pro guest row with its sharing condition;
+* a budget rejection that makes zero provider calls, a mid-run stop,
+  reconciliation, a kept reservation when usage is unknown, and a
+  reservation on disk before the call; run totals separate from prior
+  ledger entries, cached-token pricing, and offline historical scoring;
+* no retries or fallback in the adapter, `--estimate` creating no provider,
+  and `--live` needing a budget and a key.
+
 ## Layout
 
 ```
@@ -234,7 +392,7 @@ requirements-ai.txt    optional: the anthropic SDK for the AI check
 checker/base.py        shared types (Article, Reply, Passage, CheckResult) and the ReplyChecker interface
 checker/local.py       rule-based checker
 checker/retrieval.py   per-version passage IDs and BM25 retrieval
-checker/ai.py          prompt, schema, model clients (Claude, Fake), citation resolution, status rules
+checker/ai.py          prompt, schema, model clients (Claude, OpenAI, Fake), citation resolution, status rules
 checker/evaluate.py    scoring used by compare.py and the tests
 checker/__init__.py    CheckerRegistry: which checkers the server offers
 data/sample.json       sample article (v1.8, v1.9) and three saved replies
@@ -253,6 +411,15 @@ data/cedarline_reports/  demo corpus kit (manifest, sources, saved replies, eval
 tests/test_corpus.py   loader, filters, product cases, fusion, cache, benchmark, CLI
 tests/fixtures/minilm_recorded.json  recorded real embeddings for offline tests
 tests/record_embeddings.py           re-records that fixture
+
+verify_corpus.py       Milestone 3A CLI: --estimate (offline), --live (budgeted), --score
+checker/corpus_verify.py  case inputs, retrieval, prompt/schema, citation checks, status rules
+checker/pilot.py       prepares requests and the cost bound; sequential budgeted runner
+checker/budget.py      prices, upper-bound estimate, persisted spend ledger
+checker/verify_eval.py scorer (the only 3A module that reads labels)
+tests/test_verify.py   verifier, adapter, ledger and CLI tests (fake provider, no network)
+runs/spend-ledger.json spend ledger (Git-ignored)
+runs/verify-*.json     live run records (Git-ignored)
 runs/retrieval-*.json  saved benchmark results (--out)
 .cache/embeddings/     embedding cache (safe to delete)
 ```
